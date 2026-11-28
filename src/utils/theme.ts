@@ -1,56 +1,48 @@
-// ─── Brand palette (mode-independent) ────────────────────────────────────────
+// ─── Brand tokens (mode-independent) ─────────────────────────────────────────
 export const Brand = {
-  indigo:        '#6366F1',  // primary — richer indigo
-  indigoDark:    '#4F46E5',
-  indigoDeep:    '#3730A3',
-  indigoLight:   '#EEF2FF',
+  violet:      '#7C3AED',
+  violetDark:  '#6D28D9',
+  violetDeep:  '#5B21B6',
+  violetLight: '#EDE9FE',
 
-  rose:          '#F43F5E',  // secondary — vivid rose
-  roseLight:     '#FFF1F2',
+  cyan:        '#06B6D4',
+  cyanBright:  '#22D3EE',
+  cyanDark:    '#0891B2',
+  cyanDeep:    '#164E63',
+  cyanLight:   '#ECFEFF',
 
-  emerald:       '#10B981',  // success / accent green
-  emeraldLight:  '#ECFDF5',
+  rose:        '#F43F5E',
+  roseLight:   '#FFF1F2',
 
-  amber:         '#F59E0B',  // warning / budget
-  amberLight:    '#FFFBEB',
+  emerald:     '#10B981',
+  emeraldLight:'#ECFDF5',
 
-  sky:           '#0EA5E9',  // info / splitter accent
-  skyLight:      '#F0F9FF',
+  amber:       '#F59E0B',
+  amberLight:  '#FFFBEB',
 
-  violet:        '#8B5CF6',  // categories accent
-  violetLight:   '#F5F3FF',
+  sky:         '#0EA5E9',
+  skyLight:    '#F0F9FF',
 
-  pink:          '#EC4899',  // coral accent
-  pinkLight:     '#FDF2F8',
+  purple:      '#8B5CF6',
+  purpleLight: '#F5F3FF',
+
+  teal:        '#0D9488',
+  tealLight:   '#F0FDFA',
 };
 
-// ─── Category preset palette ──────────────────────────────────────────────────
 export const CategoryColors = [
-  '#6366F1', '#F43F5E', '#10B981', '#0EA5E9',
+  '#7C3AED', '#F43F5E', '#10B981', '#0EA5E9',
   '#F59E0B', '#8B5CF6', '#EC4899', '#14B8A6',
 ];
 
-// ─── Shared spacing / radius ──────────────────────────────────────────────────
 export const Radius = {
-  xs:   6,
-  sm:   8,
-  md:   12,
-  lg:   16,
-  xl:   24,
-  xxl:  32,
-  full: 999,
+  xs: 6, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32, full: 999,
 };
 
 export const Spacing = {
-  xs:  4,
-  sm:  8,
-  md:  16,
-  lg:  24,
-  xl:  32,
-  xxl: 48,
+  xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48,
 };
 
-// ─── Typography scale ─────────────────────────────────────────────────────────
 export const Typography = {
   xs:   { fontSize: 11, lineHeight: 16 },
   sm:   { fontSize: 13, lineHeight: 18 },
@@ -62,13 +54,22 @@ export const Typography = {
   xxxl: { fontSize: 36, lineHeight: 44 },
 };
 
-// ─── Light palette ────────────────────────────────────────────────────────────
+// ─── LIGHT palette ────────────────────────────────────────────────────────────
 export const LightColors = {
-  // Brand
-  primary:        Brand.indigo,
-  primaryDark:    Brand.indigoDark,
-  primaryDeep:    Brand.indigoDeep,
-  primaryMuted:   Brand.indigoLight,
+  // Primary — rich violet
+  primary:        Brand.violet,
+  primaryDark:    Brand.violetDark,
+  primaryDeep:    Brand.violetDeep,
+  primaryMuted:   Brand.violetLight,
+
+  // Hero tints — on violet hero background
+  heroText:       '#FFFFFF',
+  heroTextSub:    '#DDD6FE',   // readable light lavender on violet
+  heroTextMuted:  '#C4B5FD',   // secondary info on violet
+  heroPillBg:     '#ffffff20',
+  heroPillIcon1:  '#DDD6FE',
+  heroPillIcon2:  '#FCA5A5',
+  heroPillVal2:   '#FCA5A5',
 
   secondary:      Brand.rose,
   secondaryMuted: Brand.roseLight,
@@ -85,144 +86,140 @@ export const LightColors = {
   info:           Brand.sky,
   infoMuted:      Brand.skyLight,
 
-  accent:         Brand.violet,
-  accentMuted:    Brand.violetLight,
+  accent:         Brand.purple,
+  accentMuted:    Brand.purpleLight,
 
   accentOrange:   Brand.amber,
-  accentPurple:   Brand.violet,
+  accentPurple:   Brand.purple,
   accentBlue:     Brand.sky,
-  accentPink:     Brand.pink,
+  accentPink:     '#EC4899',
   accentGreen:    Brand.emerald,
 
-  // Surfaces — layered for depth
-  bg:             '#F8F9FF',   // page background
-  bgElevated:     '#F0F2FE',   // slightly elevated surface (e.g. section bg)
-  surface:        '#FFFFFF',   // cards, sheets
-  surfaceRaised:  '#FAFBFF',   // tooltips, popovers
+  // Surfaces
+  bg:             '#F5F5FF',
+  bgElevated:     '#EDEDFC',
+  surface:        '#FFFFFF',
+  surfaceRaised:  '#FAFAFF',
   overlay:        '#00000066',
 
-  // Borders & separators
-  border:         '#E5E7F5',
-  borderStrong:   '#C7CBE8',
-  divider:        '#EDEEF8',
+  // Borders
+  border:         '#E4E4F0',
+  borderStrong:   '#C4C4DC',
+  divider:        '#EBEBF5',
 
-  // Text
-  text:           '#0F0F1A',   // near-black for max contrast
-  textSecondary:  '#374151',
-  textSub:        '#6B7280',
-  textMuted:      '#9CA3B0',
+  // Track background for progress bars
+  trackBg:        '#E4E4F0',
+
+  // Text — WCAG AA minimum 4.5:1 on white
+  text:           '#111118',
+  textSecondary:  '#2D2D3A',
+  textSub:        '#5A5A72',
+  textMuted:      '#8A8AA8',
   textInverse:    '#FFFFFF',
 
-  // Stat card backgrounds (rich gradient stops simulated with flat colors)
-  card1:          '#6366F1',
-  card2:          '#F43F5E',
-  card3:          '#10B981',
-  card4:          '#F59E0B',
+  // Stat cards
+  card1: '#7C3AED',
+  card2: '#F43F5E',
+  card3: '#0D9488',
+  card4: '#D97706',
 
-  // Tab bar
+  // Tab
   tabBarBg:       '#FFFFFF',
   tabBarBorder:   'transparent',
-  tabIconActive:  Brand.indigo,
-  tabIconInactive:'#9CA3AF',
-  tabActivePill:  Brand.indigoLight,
+  tabIconActive:  Brand.violet,
+  tabIconInactive:'#9999B3',
+  tabActivePill:  Brand.violetLight,
 };
 
-// ─── Dark palette ─────────────────────────────────────────────────────────────
+// ─── DARK palette ─────────────────────────────────────────────────────────────
 export const DarkColors = {
-  // Brand (slightly lighter for dark bg contrast)
-  primary:        '#818CF8',
-  primaryDark:    '#6366F1',
-  primaryDeep:    '#4F46E5',
-  primaryMuted:   '#1E1B4B',
+  // Primary — bright cyan (completely different from light violet → no purple muddiness)
+  primary:        Brand.cyanBright,
+  primaryDark:    Brand.cyan,
+  primaryDeep:    Brand.cyanDark,
+  primaryMuted:   '#0A2535',
+
+  // Hero tints — on cyan hero background
+  heroText:       '#FFFFFF',
+  heroTextSub:    '#CFFAFE',   // readable light cyan on cyan hero
+  heroTextMuted:  '#A5F3FC',
+  heroPillBg:     '#ffffff18',
+  heroPillIcon1:  '#CFFAFE',
+  heroPillIcon2:  '#FCA5A5',
+  heroPillVal2:   '#FCA5A5',
 
   secondary:      '#FB7185',
-  secondaryMuted: '#4C0519',
+  secondaryMuted: '#3D0A14',
 
   success:        '#34D399',
-  successMuted:   '#064E3B',
+  successMuted:   '#052E1C',
 
-  warning:        '#FCD34D',
-  warningMuted:   '#451A03',
+  warning:        '#FBBF24',
+  warningMuted:   '#3A1A00',
 
   danger:         '#FB7185',
-  dangerMuted:    '#4C0519',
+  dangerMuted:    '#3D0A14',
 
   info:           '#38BDF8',
-  infoMuted:      '#0C4A6E',
+  infoMuted:      '#092742',
 
   accent:         '#A78BFA',
-  accentMuted:    '#2E1065',
+  accentMuted:    '#1E103A',
 
-  accentOrange:   '#FCD34D',
+  accentOrange:   '#FBBF24',
   accentPurple:   '#A78BFA',
   accentBlue:     '#38BDF8',
   accentPink:     '#F472B6',
   accentGreen:    '#34D399',
 
-  // Surfaces — dark layered
-  bg:             '#0D0D14',   // deepest dark
-  bgElevated:     '#13131F',
-  surface:        '#1A1A2E',   // cards
-  surfaceRaised:  '#22223A',   // modals / sheets
-  overlay:        '#000000AA',
+  // Surfaces — neutral dark blue-grey (no purple tint)
+  bg:             '#0C0E14',
+  bgElevated:     '#131620',
+  surface:        '#181C28',
+  surfaceRaised:  '#1F2435',
+  overlay:        '#000000BB',
 
   // Borders
-  border:         '#2A2A45',
-  borderStrong:   '#3D3D65',
-  divider:        '#1F1F38',
+  border:         '#252D3D',
+  borderStrong:   '#36415A',
+  divider:        '#1A2030',
 
-  // Text
-  text:           '#F1F1FA',
-  textSecondary:  '#C4C4D4',
-  textSub:        '#8B8BA8',
-  textMuted:      '#5A5A78',
-  textInverse:    '#0F0F1A',
+  // Track background — visible on dark surface
+  trackBg:        '#252D3D',
 
-  // Stat card backgrounds (darker, still vivid)
-  card1:          '#4F46E5',
-  card2:          '#E11D48',
-  card3:          '#059669',
-  card4:          '#D97706',
+  // Text — WCAG AA minimum 4.5:1 on dark surfaces
+  text:           '#F0F4FF',   // near white with slight cool tint
+  textSecondary:  '#C8D0E8',
+  textSub:        '#8898B8',
+  textMuted:      '#5A6880',
+  textInverse:    '#0C0E14',
 
-  // Tab bar
-  tabBarBg:       '#12121E',
+  // Stat cards — vivid enough to read white text
+  card1: '#0891B2',   // deep cyan
+  card2: '#E11D48',   // rose
+  card3: '#0F766E',   // teal
+  card4: '#D97706',   // amber
+
+  // Tab
+  tabBarBg:       '#0E1118',
   tabBarBorder:   'transparent',
-  tabIconActive:  '#818CF8',
-  tabIconInactive:'#4B5563',
-  tabActivePill:  '#1E1B4B',
+  tabIconActive:  Brand.cyanBright,
+  tabIconInactive:'#4A5568',
+  tabActivePill:  '#0A2535',
 };
 
 export type ThemeColors = typeof LightColors;
 
-// ─── Shadow factory (uses theme-aware color) ──────────────────────────────────
+// ─── Shadow factory ───────────────────────────────────────────────────────────
 export function makeShadow(isDark: boolean) {
-  const color = isDark ? '#000000' : '#6366F1';
+  const color = isDark ? '#000000' : '#7C3AED';
   return {
-    sm: {
-      shadowColor: color,
-      shadowOffset: { width: 0, height: 2 },
-      shadowOpacity: isDark ? 0.4 : 0.08,
-      shadowRadius: 6,
-      elevation: 3,
-    },
-    md: {
-      shadowColor: color,
-      shadowOffset: { width: 0, height: 4 },
-      shadowOpacity: isDark ? 0.5 : 0.12,
-      shadowRadius: 12,
-      elevation: 6,
-    },
-    lg: {
-      shadowColor: color,
-      shadowOffset: { width: 0, height: 8 },
-      shadowOpacity: isDark ? 0.6 : 0.16,
-      shadowRadius: 20,
-      elevation: 10,
-    },
+    sm: { shadowColor: color, shadowOffset: { width: 0, height: 2 }, shadowOpacity: isDark ? 0.35 : 0.08, shadowRadius: 6,  elevation: 3 },
+    md: { shadowColor: color, shadowOffset: { width: 0, height: 4 }, shadowOpacity: isDark ? 0.45 : 0.12, shadowRadius: 12, elevation: 6 },
+    lg: { shadowColor: color, shadowOffset: { width: 0, height: 8 }, shadowOpacity: isDark ? 0.55 : 0.16, shadowRadius: 20, elevation: 10 },
   };
 }
 
-// ─── Default exports kept for backward compat ─────────────────────────────────
-// These are the LIGHT values; prefer useTheme() in components.
+// Backward compat
 export const Colors = LightColors;
 export const Shadow = makeShadow(false);
