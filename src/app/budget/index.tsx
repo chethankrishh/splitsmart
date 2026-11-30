@@ -31,9 +31,9 @@ export default function BudgetOverviewScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor="#E07B00" />
+      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
 
-      <View style={[styles.header, { backgroundColor: "#E07B00" }]}>
+      <View style={[styles.header, { backgroundColor: colors.primary }]}>
         <View style={styles.headerDecor} />
         <Text style={styles.headerTitle}>Budget Tracker</Text>
         <View style={styles.headerStats}>

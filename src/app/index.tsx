@@ -742,7 +742,7 @@ const s = StyleSheet.create({
     paddingVertical: 10,
     flex: 1,
   },
-  pillVal: { fontSize: 15, fontWeight: "800" },
+  pillVal: { fontSize: 17, fontWeight: "400" },
   pillLbl: { fontSize: 11, marginLeft: 2 },
 
   // Today
@@ -755,13 +755,13 @@ const s = StyleSheet.create({
   todayHalf: { flex: 1, alignItems: "center" },
   todayDivider: { width: 1, height: 44 },
   todayLbl: { fontSize: 10, fontWeight: "700", letterSpacing: 0.6 },
-  todayVal: { fontSize: 20, fontWeight: "800", marginTop: 4 },
+  todayVal: { fontSize: 22, fontWeight: "400", marginTop: 4 },
   pctBadge: {
     borderRadius: Radius.full,
     paddingHorizontal: 7,
     paddingVertical: 2,
   },
-  pctBadgeTxt: { fontSize: 11, fontWeight: "800" },
+  pctBadgeTxt: { fontSize: 12, fontWeight: "500" },
 
   // Stat cards — text always white on colored bg
   cardGrid: { flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm },
@@ -781,7 +781,7 @@ const s = StyleSheet.create({
     justifyContent: "center",
   },
   statSub: { color: "#ffffffAA", fontSize: 10, fontWeight: "500" },
-  statVal: { color: "#ffffff", fontSize: 20, fontWeight: "800" },
+  statVal: { color: "#ffffff", fontSize: 22, fontWeight: "400" },
   statLbl: {
     color: "#ffffffCC",
     fontSize: 11,
@@ -806,8 +806,8 @@ const s = StyleSheet.create({
     justifyContent: "space-between",
     marginTop: 8,
   },
-  budgetRemaining: { fontSize: 12 },
-  budgetPct: { fontSize: 12, fontWeight: "700" },
+  budgetRemaining: { fontSize: 13, fontWeight: "400" },
+  budgetPct: { fontSize: 13, fontWeight: "500" },
 
   // Actions
   sectionTitle: { fontSize: 16, fontWeight: "700", marginBottom: Spacing.sm },
@@ -854,7 +854,7 @@ const s = StyleSheet.create({
   recentInfo: { flex: 1 },
   recentTitle: { fontSize: 14, fontWeight: "600" },
   recentSub: { fontSize: 11, marginTop: 2 },
-  recentAmt: { fontSize: 14, fontWeight: "700", marginLeft: 8 },
+  recentAmt: { fontSize: 15, fontWeight: "400", marginLeft: 8 },
   divider: { height: 1 },
   seeAllRow: {
     flexDirection: "row",
