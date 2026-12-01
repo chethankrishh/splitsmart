@@ -55,12 +55,25 @@ export default function GroupDetailScreen() {
   const [customInputs, setCustomInputs] = useState<Record<string, string>>({});
 
   const [tab, setTab] = useState<"expenses" | "balances">("expenses");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const balances = useMemo(
     () => (group ? computeBalances(group.members, groupExpenses) : []),
     [group, groupExpenses],
   );
   const settlements = useMemo(() => simplifyDebts(balances), [balances]);
+
+  const filteredExpenses = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return [...groupExpenses].reverse();
+    return [...groupExpenses].reverse().filter((e) => {
+      const payer = group?.members.find((m) => m.id === e.paidBy);
+      return (
+        e.description.toLowerCase().includes(q) ||
+        payer?.name.toLowerCase().includes(q)
+      );
+    });
+  }, [groupExpenses, searchQuery, group]);
 
   if (!group) {
     return (
@@ -201,6 +214,40 @@ export default function GroupDetailScreen() {
           ))}
         </View>
 
+        {/* Search bar — only show on expenses tab */}
+        {tab === "expenses" && (
+          <View
+            style={[
+              styles.searchWrap,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+              shadow.sm,
+            ]}
+          >
+            <Ionicons
+              name="search-outline"
+              size={16}
+              color={colors.textMuted}
+            />
+            <TextInput
+              style={[styles.searchInput, { color: colors.text }]}
+              placeholder="Search expenses or payer…"
+              placeholderTextColor={colors.textMuted}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+              clearButtonMode="while-editing"
+            />
+            {searchQuery.length > 0 && (
+              <TouchableOpacity onPress={() => setSearchQuery("")}>
+                <Ionicons
+                  name="close-circle"
+                  size={16}
+                  color={colors.textMuted}
+                />
+              </TouchableOpacity>
+            )}
+          </View>
+        )}
+
         {/* ── Expenses tab ── */}
         {tab === "expenses" ? (
           groupExpenses.length === 0 ? (
@@ -217,81 +264,94 @@ export default function GroupDetailScreen() {
             </View>
           ) : (
             <View style={styles.list}>
-              {[...groupExpenses].reverse().map((e) => {
-                const payer = group.members.find((m) => m.id === e.paidBy);
-                const isCustom = !!e.customShares;
-                return (
-                  <View key={e.id} style={[styles.expCard, shadow.sm]}>
-                    <View style={styles.expLeft}>
-                      <View style={styles.expIcon}>
-                        <Ionicons
-                          name="receipt-outline"
-                          size={18}
-                          color={colors.primary}
-                        />
-                      </View>
-                      <View style={{ flex: 1 }}>
-                        <Text style={styles.expDesc}>{e.description}</Text>
-                        <Text style={styles.expMeta}>
-                          Paid by {payer?.name ?? "?"} · {formatDate(e.date)}
-                        </Text>
-                        {/* Per-member shares */}
-                        <View style={styles.sharesRow}>
-                          {group.members.map((m) => (
-                            <View key={m.id} style={styles.shareChip}>
-                              <Text style={styles.shareChipName}>
-                                {m.name.split(" ")[0]}
-                              </Text>
-                              <Text style={styles.shareChipAmt}>
-                                {getShareLabel(e, m.id)}
+              {filteredExpenses.length === 0 ? (
+                <View style={styles.empty}>
+                  <Ionicons
+                    name="search-outline"
+                    size={36}
+                    color={colors.textMuted}
+                  />
+                  <Text style={styles.emptyTitle}>No results</Text>
+                  <Text style={styles.emptySub}>
+                    Try a different search term.
+                  </Text>
+                </View>
+              ) : (
+                filteredExpenses.map((e) => {
+                  const payer = group.members.find((m) => m.id === e.paidBy);
+                  const isCustom = !!e.customShares;
+                  return (
+                    <View key={e.id} style={[styles.expCard, shadow.sm]}>
+                      <View style={styles.expLeft}>
+                        <View style={styles.expIcon}>
+                          <Ionicons
+                            name="receipt-outline"
+                            size={18}
+                            color={colors.primary}
+                          />
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.expDesc}>{e.description}</Text>
+                          <Text style={styles.expMeta}>
+                            Paid by {payer?.name ?? "?"} · {formatDate(e.date)}
+                          </Text>
+                          <View style={styles.sharesRow}>
+                            {group.members.map((m) => (
+                              <View key={m.id} style={styles.shareChip}>
+                                <Text style={styles.shareChipName}>
+                                  {m.name.split(" ")[0]}
+                                </Text>
+                                <Text style={styles.shareChipAmt}>
+                                  {getShareLabel(e, m.id)}
+                                </Text>
+                              </View>
+                            ))}
+                          </View>
+                          {isCustom && (
+                            <View style={styles.customBadge}>
+                              <Ionicons
+                                name="git-branch-outline"
+                                size={11}
+                                color={colors.accentPurple}
+                              />
+                              <Text style={styles.customBadgeText}>
+                                Custom split
                               </Text>
                             </View>
-                          ))}
+                          )}
                         </View>
-                        {isCustom && (
-                          <View style={styles.customBadge}>
-                            <Ionicons
-                              name="git-branch-outline"
-                              size={11}
-                              color={colors.accentPurple}
-                            />
-                            <Text style={styles.customBadgeText}>
-                              Custom split
-                            </Text>
-                          </View>
-                        )}
+                      </View>
+                      <View style={styles.expRight}>
+                        <Text style={styles.expAmount}>
+                          {formatCurrency(e.amount)}
+                        </Text>
+                        <TouchableOpacity
+                          onPress={() =>
+                            Alert.alert("Delete expense?", e.description, [
+                              { text: "Cancel", style: "cancel" },
+                              {
+                                text: "Delete",
+                                style: "destructive",
+                                onPress: () =>
+                                  dispatch({
+                                    type: "DELETE_EXPENSE",
+                                    payload: e.id,
+                                  }),
+                              },
+                            ])
+                          }
+                        >
+                          <Ionicons
+                            name="trash-outline"
+                            size={16}
+                            color={colors.danger}
+                          />
+                        </TouchableOpacity>
                       </View>
                     </View>
-                    <View style={styles.expRight}>
-                      <Text style={styles.expAmount}>
-                        {formatCurrency(e.amount)}
-                      </Text>
-                      <TouchableOpacity
-                        onPress={() =>
-                          Alert.alert("Delete expense?", e.description, [
-                            { text: "Cancel", style: "cancel" },
-                            {
-                              text: "Delete",
-                              style: "destructive",
-                              onPress: () =>
-                                dispatch({
-                                  type: "DELETE_EXPENSE",
-                                  payload: e.id,
-                                }),
-                            },
-                          ])
-                        }
-                      >
-                        <Ionicons
-                          name="trash-outline"
-                          size={16}
-                          color={colors.danger}
-                        />
-                      </TouchableOpacity>
-                    </View>
-                  </View>
-                );
-              })}
+                  );
+                })
+              )}
             </View>
           )
         ) : (
@@ -694,6 +754,22 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       paddingVertical: 5,
     },
     chipText: { color: c.primary, fontSize: 12, fontWeight: "600" },
+
+    searchWrap: {
+      flexDirection: "row",
+      alignItems: "center",
+      gap: 8,
+      borderRadius: Radius.lg,
+      borderWidth: 1.5,
+      paddingHorizontal: 12,
+      paddingVertical: 10,
+      marginBottom: Spacing.md,
+    },
+    searchInput: {
+      flex: 1,
+      fontSize: 14,
+      paddingVertical: 0,
+    },
 
     list: { gap: Spacing.sm },
     sectionLabel: {
