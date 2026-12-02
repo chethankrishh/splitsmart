@@ -32,11 +32,13 @@ const GROUP_BG = [
 function GroupCard({
   group,
   totalExpenses,
+  expenseCount,
   onPress,
   onDelete,
 }: {
   group: Group;
   totalExpenses: number;
+  expenseCount: number;
   onPress: () => void;
   onDelete: () => void;
 }) {
@@ -61,6 +63,14 @@ function GroupCard({
           {group.members.length} member{group.members.length !== 1 ? "s" : ""} ·{" "}
           {formatDate(group.createdAt)}
         </Text>
+        <View
+          style={[styles.expBadge, { backgroundColor: colors.primary + "18" }]}
+        >
+          <Ionicons name="receipt-outline" size={10} color={colors.primary} />
+          <Text style={[styles.expBadgeText, { color: colors.primary }]}>
+            {expenseCount} expense{expenseCount !== 1 ? "s" : ""}
+          </Text>
+        </View>
       </View>
       <View style={styles.groupRight}>
         <Text style={[styles.groupAmount, { color: colors.primary }]}>
@@ -179,14 +189,14 @@ export default function SplitterScreen() {
         ) : (
           <View style={{ gap: Spacing.sm }}>
             {groups.map((g) => {
-              const total = expenses
-                .filter((e) => e.groupId === g.id)
-                .reduce((s, e) => s + e.amount, 0);
+              const groupExpenses = expenses.filter((e) => e.groupId === g.id);
+              const total = groupExpenses.reduce((s, e) => s + e.amount, 0);
               return (
                 <GroupCard
                   key={g.id}
                   group={g}
                   totalExpenses={total}
+                  expenseCount={groupExpenses.length}
                   onPress={() => router.push(`/splitter/${g.id}`)}
                   onDelete={() =>
                     Alert.alert(
@@ -347,6 +357,17 @@ const styles = StyleSheet.create({
   groupInfo: { flex: 1 },
   groupName: { ...Typography.base, fontWeight: "700" },
   groupMeta: { fontSize: 12, marginTop: 2 },
+  expBadge: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 3,
+    alignSelf: "flex-start",
+    borderRadius: Radius.full,
+    paddingHorizontal: 7,
+    paddingVertical: 3,
+    marginTop: 5,
+  },
+  expBadgeText: { fontSize: 10, fontWeight: "600" },
   groupRight: { alignItems: "flex-end", marginRight: 12 },
   groupAmount: { ...Typography.base, fontWeight: "800" },
   groupAmountLabel: { fontSize: 11 },
