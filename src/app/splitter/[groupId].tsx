@@ -358,25 +358,41 @@ export default function GroupDetailScreen() {
           /* ── Balances tab ── */
           <View style={styles.list}>
             <Text style={styles.sectionLabel}>Net Balances</Text>
-            {balances.map((b) => (
-              <View key={b.memberId} style={[styles.balanceRow, shadow.sm]}>
-                <View style={styles.balanceAvatar}>
-                  <Text style={styles.balanceAvatarText}>
-                    {b.memberName.charAt(0)}
+            {balances.map((b) => {
+              const participated = groupExpenses.filter((e) =>
+                e.splitAmong.includes(b.memberId),
+              ).length;
+              const paid = groupExpenses.filter(
+                (e) => e.paidBy === b.memberId,
+              ).length;
+              return (
+                <View key={b.memberId} style={[styles.balanceRow, shadow.sm]}>
+                  <View style={styles.balanceAvatar}>
+                    <Text style={styles.balanceAvatarText}>
+                      {b.memberName.charAt(0)}
+                    </Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.balanceName}>{b.memberName}</Text>
+                    <Text
+                      style={[styles.balanceMeta, { color: colors.textMuted }]}
+                    >
+                      {participated} expense{participated !== 1 ? "s" : ""}
+                      {paid > 0 ? ` · paid ${paid}` : ""}
+                    </Text>
+                  </View>
+                  <Text
+                    style={[
+                      styles.balanceNet,
+                      { color: b.net >= 0 ? colors.accent : colors.danger },
+                    ]}
+                  >
+                    {b.net >= 0 ? "+" : ""}
+                    {formatCurrency(b.net)}
                   </Text>
                 </View>
-                <Text style={styles.balanceName}>{b.memberName}</Text>
-                <Text
-                  style={[
-                    styles.balanceNet,
-                    { color: b.net >= 0 ? colors.accent : colors.danger },
-                  ]}
-                >
-                  {b.net >= 0 ? "+" : ""}
-                  {formatCurrency(b.net)}
-                </Text>
-              </View>
-            ))}
+              );
+            })}
 
             {settlements.length > 0 && (
               <>
@@ -846,7 +862,8 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       justifyContent: "center",
     },
     balanceAvatarText: { color: "#fff", fontWeight: "800", fontSize: 16 },
-    balanceName: { flex: 1, fontSize: 15, fontWeight: "600", color: c.text },
+    balanceName: { fontSize: 15, fontWeight: "600", color: c.text },
+    balanceMeta: { fontSize: 11, marginTop: 2 },
     balanceNet: { fontSize: 16, fontWeight: "800" },
 
     settlementRow: {
