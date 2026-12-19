@@ -215,7 +215,12 @@ function Section({
   return (
     <View style={{ marginBottom: Spacing.lg }}>
       <Text style={[styles.sectionTitle, { color: colors.text }]}>{title}</Text>
-      <View style={[styles.card, { backgroundColor: colors.surface }]}>
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: colors.surface, borderColor: colors.border },
+        ]}
+      >
         {children}
       </View>
     </View>
@@ -281,7 +286,7 @@ export default function BudgetOverviewScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       <View style={[styles.header, { backgroundColor: colors.primary }]}>
         <View style={styles.headerDecor} />
@@ -343,7 +348,7 @@ export default function BudgetOverviewScreen() {
           <View
             style={[
               styles.ringCard,
-              { backgroundColor: colors.surface },
+              { backgroundColor: colors.surface, borderColor: colors.border },
               shadow.md,
             ]}
           >
@@ -489,8 +494,10 @@ export default function BudgetOverviewScreen() {
 const styles = StyleSheet.create({
   header: {
     paddingTop: 56,
-    paddingBottom: 20,
+    paddingBottom: 22,
     paddingHorizontal: Spacing.md,
+    borderBottomLeftRadius: Radius.xl,
+    borderBottomRightRadius: Radius.xl,
     overflow: "hidden",
   },
   headerDecor: {
@@ -512,7 +519,12 @@ const styles = StyleSheet.create({
   headerStatWrap: { flex: 1, flexDirection: "row", alignItems: "center" },
   statDivider: { width: 1, height: 32, backgroundColor: "#ffffff44" },
   headerStat: { flex: 1, alignItems: "center" },
-  headerStatVal: { color: "#fff", fontSize: 18, fontWeight: "400" },
+  headerStatVal: {
+    color: "#fff",
+    fontSize: 17,
+    fontWeight: "700",
+    fontVariant: ["tabular-nums"],
+  },
   headerStatLabel: { color: "#ffffffaa", fontSize: 11, marginTop: 2 },
 
   actions: { flexDirection: "row", gap: Spacing.sm, marginBottom: Spacing.lg },
@@ -530,6 +542,7 @@ const styles = StyleSheet.create({
   // Ring card
   ringCard: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
     padding: Spacing.md,
@@ -539,25 +552,25 @@ const styles = StyleSheet.create({
   ringLeft: { alignItems: "center", justifyContent: "center" },
   ringRight: { flex: 1 },
   ringTitle: { fontSize: 14, fontWeight: "700", marginBottom: 4 },
-  ringSpent: { fontSize: 24, fontWeight: "400" },
+  ringSpent: { fontSize: 22, fontWeight: "800", fontVariant: ["tabular-nums"] },
   ringOf: { fontSize: 12, marginTop: 2, marginBottom: 8 },
   ringDivider: { height: 1, marginBottom: 8 },
-  ringPct: { fontSize: 22, fontWeight: "400", textAlign: "center" },
+  ringPct: { fontSize: 24, fontWeight: "800", textAlign: "center", fontVariant: ["tabular-nums"] },
   ringLabel: { fontSize: 11, textAlign: "center", marginTop: 2 },
 
-  sectionTitle: { fontSize: 16, fontWeight: "700", marginBottom: Spacing.sm },
-  card: { borderRadius: Radius.lg, padding: Spacing.md },
+  sectionTitle: { fontSize: 16, fontWeight: "800", marginBottom: Spacing.sm, letterSpacing: -0.2 },
+  card: { borderRadius: Radius.xl, borderWidth: 1, padding: Spacing.md },
   divider: { height: 1, marginVertical: Spacing.sm },
   catRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   catDot: { width: 10, height: 10, borderRadius: 5 },
   catName: { flex: 1, fontSize: 14, fontWeight: "600" },
-  catSpent: { fontSize: 14, fontWeight: "400" },
-  catLimit: { fontSize: 12 },
+  catSpent: { fontSize: 14, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  catLimit: { fontSize: 12, fontVariant: ["tabular-nums"] },
 
   txRow: { flexDirection: "row", alignItems: "flex-start", paddingVertical: 2 },
   txDesc: { fontSize: 14, fontWeight: "600" },
   txDate: { fontSize: 12, marginTop: 2 },
-  txAmt: { fontSize: 15, fontWeight: "400" },
+  txAmt: { fontSize: 15, fontWeight: "700", fontVariant: ["tabular-nums"] },
 
   empty: { alignItems: "center", paddingTop: 60 },
   emptyIcon: {

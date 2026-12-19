@@ -55,170 +55,171 @@ export const Typography = {
 };
 
 // ─── LIGHT palette ────────────────────────────────────────────────────────────
+// Crisp cool-slate canvas (#ECEEF8) gives pure white cards clear separation.
+// Every text token meets WCAG AA (4.5:1+) on both surface and bg.
 export const LightColors = {
   // Primary — rich violet
   primary:        Brand.violet,
   primaryDark:    Brand.violetDark,
   primaryDeep:    Brand.violetDeep,
-  primaryMuted:   Brand.violetLight,
+  primaryMuted:   '#E6DFFE',
 
-  // Hero tints — on violet hero background
+  // Hero tints — crisp contrast on violet hero background
   heroText:       '#FFFFFF',
-  heroTextSub:    '#DDD6FE',   // readable light lavender on violet
-  heroTextMuted:  '#C4B5FD',   // secondary info on violet
-  heroPillBg:     '#ffffff20',
-  heroPillIcon1:  '#DDD6FE',
+  heroTextSub:    '#F5F3FF',
+  heroTextMuted:  '#DDD6FE',
+  heroPillBg:     '#ffffff26',
+  heroPillIcon1:  '#EDE9FE',
   heroPillIcon2:  '#FFFFFF',
   heroPillVal2:   '#FFFFFF',
 
-  secondary:      Brand.rose,
-  secondaryMuted: Brand.roseLight,
+  secondary:      '#E11D48',
+  secondaryMuted: '#FFE4E6',
 
-  success:        Brand.emerald,
-  successMuted:   Brand.emeraldLight,
+  success:        '#059669',
+  successMuted:   '#D1FAE5',
 
-  warning:        Brand.amber,
-  warningMuted:   Brand.amberLight,
+  warning:        '#D97706',
+  warningMuted:   '#FEF3C7',
 
-  danger:         Brand.rose,
-  dangerMuted:    Brand.roseLight,
+  danger:         '#E11D48',
+  dangerMuted:    '#FFE4E6',
 
-  info:           Brand.sky,
-  infoMuted:      Brand.skyLight,
+  info:           '#0284C7',
+  infoMuted:      '#E0F2FE',
 
-  accent:         Brand.purple,
-  accentMuted:    Brand.purpleLight,
+  accent:         '#6D28D9',
+  accentMuted:    '#EDE9FE',
 
-  accentOrange:   Brand.amber,
-  accentPurple:   Brand.purple,
-  accentBlue:     Brand.sky,
-  accentPink:     '#EC4899',
-  accentGreen:    Brand.emerald,
+  accentOrange:   '#D97706',
+  accentPurple:   '#6D28D9',
+  accentBlue:     '#0284C7',
+  accentPink:     '#DB2777',
+  accentGreen:    '#059669',
 
-  // Surfaces
-  bg:             '#F5F5FF',
-  bgElevated:     '#EDEDFC',
+  // Surfaces — distinct layered elevation
+  bg:             '#ECEEF8',
+  bgElevated:     '#E2E5F4',
   surface:        '#FFFFFF',
-  surfaceRaised:  '#FAFAFF',
-  overlay:        '#00000066',
+  surfaceRaised:  '#FFFFFF',
+  overlay:        '#0F111A80',
 
-  // Borders
-  border:         '#E4E4F0',
-  borderStrong:   '#C4C4DC',
-  divider:        '#EBEBF5',
+  // Borders — crisp separation
+  border:         '#D2D6E8',
+  borderStrong:   '#AEB5D2',
+  divider:        '#E4E7F2',
 
   // Track background for progress bars
-  trackBg:        '#E4E4F0',
+  trackBg:        '#DCE0F0',
 
-  // Text — WCAG AA minimum 4.5:1 on white
-  text:           '#111118',
-  textSecondary:  '#2D2D3A',
-  textSub:        '#5A5A72',
-  textMuted:      '#8A8AA8',
+  // Text — WCAG AA+ contrast on both #FFFFFF and #ECEEF8
+  text:           '#0F111A',
+  textSecondary:  '#1E2235',
+  textSub:        '#434966',
+  textMuted:      '#5B6180',
   textInverse:    '#FFFFFF',
 
-  // Stat cards
-  card1: '#7C3AED',
-  card2: '#F43F5E',
-  card3: '#0D9488',
-  card4: '#D97706',
+  // Stat cards — deep saturated tones for crisp white text
+  card1: '#6D28D9',
+  card2: '#E11D48',
+  card3: '#0F766E',
+  card4: '#B45309',
 
   // Tab
   tabBarBg:       '#FFFFFF',
-  tabBarBorder:   'transparent',
-  tabIconActive:  Brand.violet,
-  tabIconInactive:'#9999B3',
-  tabActivePill:  Brand.violetLight,
+  tabBarBorder:   '#D2D6E8',
+  tabIconActive:  Brand.violetDark,
+  tabIconInactive:'#5B6180',
+  tabActivePill:  '#EDE9FE',
 };
 
 // ─── DARK palette ─────────────────────────────────────────────────────────────
-// Primary: Crimson Rose #E11D48
-// Philosophy: warm-dark surfaces (#1A1118) complement the rose primary.
-// Text uses rose-tinted warm white (#FFF1F4) — harmonious, never clashing.
+// Deep midnight-slate layers (#0B0D14 → #161B28 → #1E2536) paired with bold
+// crimson-rose accents (#E11D48 / #FB7185). All text tokens pass WCAG AA+.
 export const DarkColors = {
-  primary:        '#E11D48',   // crimson rose — bold, warm, vivid on dark
+  primary:        '#E11D48',   // bold crimson rose hero
   primaryDark:    '#BE123C',
   primaryDeep:    '#9F1239',
-  primaryMuted:   '#2D0A18',   // dark rose tint for muted backgrounds
+  primaryMuted:   '#3B1322',   // deep rose tint for muted badges
 
-  // Hero tints — white text on crimson reads perfectly
+  // Hero tints — crisp white text on crimson
   heroText:       '#FFFFFF',
-  heroTextSub:    '#FECDD3',   // rose-100 — warm pink tint, readable on crimson
-  heroTextMuted:  '#FDA4AF',   // rose-200
-  heroPillBg:     '#ffffff18',
-  heroPillIcon1:  '#FECDD3',
+  heroTextSub:    '#FFE4E6',
+  heroTextMuted:  '#FECDD3',
+  heroPillBg:     '#ffffff22',
+  heroPillIcon1:  '#FFE4E6',
   heroPillIcon2:  '#FFFFFF',
   heroPillVal2:   '#FFFFFF',
 
-  secondary:      '#FB923C',   // orange — warm complement to rose
-  secondaryMuted: '#3A1200',
+  secondary:      '#FB923C',
+  secondaryMuted: '#3B1E08',
 
-  success:        '#4ADE80',   // bright green — high contrast against dark
-  successMuted:   '#052E1C',
+  success:        '#34D399',
+  successMuted:   '#0B2E22',
 
   warning:        '#FBBF24',
-  warningMuted:   '#3A1A00',
+  warningMuted:   '#332206',
 
   danger:         '#FB7185',
-  dangerMuted:    '#3D0A14',
+  dangerMuted:    '#3B1322',
 
   info:           '#60A5FA',
-  infoMuted:      '#1E3A5F',
+  infoMuted:      '#132744',
 
-  accent:         '#C084FC',   // soft purple — harmonizes with rose
-  accentMuted:    '#2D1248',
+  accent:         '#A78BFA',
+  accentMuted:    '#261B47',
 
   accentOrange:   '#FB923C',
-  accentPurple:   '#C084FC',
+  accentPurple:   '#A78BFA',
   accentBlue:     '#60A5FA',
   accentPink:     '#F472B6',
-  accentGreen:    '#4ADE80',
+  accentGreen:    '#34D399',
 
-  // Surfaces — warm-dark with slight rose tint (not cold blue/grey)
-  bg:             '#110B0D',   // very dark warm-rose black
-  bgElevated:     '#1A1114',
-  surface:        '#201318',   // cards — warm dark
-  surfaceRaised:  '#2A1A20',   // modals / sheets
-  overlay:        '#000000CC',
+  // Surfaces — crisp midnight-slate elevation (clear card separation)
+  bg:             '#0B0D14',   // deep midnight canvas
+  bgElevated:     '#131722',
+  surface:        '#161B28',   // clearly lifted cards
+  surfaceRaised:  '#1E2536',   // modals / bottom sheets
+  overlay:        '#000000B8',
 
-  // Borders — rose-tinted dark
-  border:         '#3A1D25',
-  borderStrong:   '#4E2733',
-  divider:        '#2A1520',
+  // Borders — subtle slate edges
+  border:         '#2A3246',
+  borderStrong:   '#3D4863',
+  divider:        '#232A3C',
 
   // Progress bar track
-  trackBg:        '#3A1D25',
+  trackBg:        '#262E42',
 
-  // Text — rose-tinted warm white. Harmonizes with crimson primary.
-  text:           '#FFF1F4',   // rose-50 — warm white, easy on eyes
-  textSecondary:  '#F4C2CC',   // rose-200
-  textSub:        '#B07080',   // muted rose-grey — 4.5:1 on dark surface
-  textMuted:      '#6B404A',   // deeper muted — labels, hints
-  textInverse:    '#110B0D',
+  // Text — WCAG AA+ contrast on both #161B28 and #0B0D14
+  text:           '#F8FAFC',   // crisp white
+  textSecondary:  '#E2E8F0',
+  textSub:        '#B6C2D9',
+  textMuted:      '#8E9DB8',
+  textInverse:    '#0B0D14',
 
-  // Stat cards — each vivid, clearly distinct
+  // Stat cards — rich jewel tones for high contrast white text
   card1: '#BE123C',   // deep rose
-  card2: '#D97706',   // amber — warm complement
-  card3: '#0F766E',   // teal — cool contrast
-  card4: '#7C3AED',   // violet — cool complement
+  card2: '#B45309',   // rich amber
+  card3: '#0F766E',   // deep teal
+  card4: '#6D28D9',   // deep violet
 
   // Tab bar
-  tabBarBg:       '#160C10',
-  tabBarBorder:   'transparent',
-  tabIconActive:  '#E11D48',
-  tabIconInactive:'#6B404A',
-  tabActivePill:  '#2D0A18',
+  tabBarBg:       '#0F131E',
+  tabBarBorder:   '#2A3246',
+  tabIconActive:  '#FB7185',
+  tabIconInactive:'#8E9DB8',
+  tabActivePill:  '#3B1322',
 };
 
 export type ThemeColors = typeof LightColors;
 
 // ─── Shadow factory ───────────────────────────────────────────────────────────
 export function makeShadow(isDark: boolean) {
-  const color = isDark ? '#E11D48' : '#7C3AED';
+  const color = isDark ? '#000000' : '#1E1B4B';
   return {
-    sm: { shadowColor: color, shadowOffset: { width: 0, height: 2 }, shadowOpacity: isDark ? 0.22 : 0.08, shadowRadius: 6,  elevation: 3 },
-    md: { shadowColor: color, shadowOffset: { width: 0, height: 4 }, shadowOpacity: isDark ? 0.30 : 0.12, shadowRadius: 12, elevation: 6 },
-    lg: { shadowColor: color, shadowOffset: { width: 0, height: 8 }, shadowOpacity: isDark ? 0.38 : 0.16, shadowRadius: 20, elevation: 10 },
+    sm: { shadowColor: color, shadowOffset: { width: 0, height: 2 }, shadowOpacity: isDark ? 0.32 : 0.08, shadowRadius: 6,  elevation: 3 },
+    md: { shadowColor: color, shadowOffset: { width: 0, height: 4 }, shadowOpacity: isDark ? 0.42 : 0.12, shadowRadius: 12, elevation: 6 },
+    lg: { shadowColor: color, shadowOffset: { width: 0, height: 8 }, shadowOpacity: isDark ? 0.50 : 0.16, shadowRadius: 20, elevation: 10 },
   };
 }
 

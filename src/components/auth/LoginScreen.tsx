@@ -1,0 +1,475 @@
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  ActivityIndicator,
+  StatusBar,
+} from "react-native";
+import { useState } from "react";
+import { Ionicons } from "@expo/vector-icons";
+import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
+import { Radius, Spacing } from "../../utils/theme";
+
+type AuthMode = "signin" | "signup";
+
+export default function LoginScreen() {
+  const { login } = useAuth();
+  const { colors, isDark, shadow, toggle } = useTheme();
+
+  const [mode, setMode] = useState<AuthMode>("signin");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+
+  async function handleSubmit() {
+    setError(null);
+    if (mode === "signup" && !name.trim()) {
+      setError("Please enter your name.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await login(email, password, mode === "signup" ? name : undefined);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not sign in. Try again.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  function switchMode(next: AuthMode) {
+    setMode(next);
+    setError(null);
+  }
+
+  return (
+    <View style={[styles.root, { backgroundColor: colors.bg }]}>
+      <StatusBar barStyle="light-content" />
+
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+      >
+        <ScrollView
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          {/* ── Top Hero ── */}
+          <View style={[styles.hero, { backgroundColor: colors.primary }]}>
+            <View style={styles.blob1} />
+            <View style={styles.blob2} />
+
+            <View style={styles.heroTop}>
+              <View style={styles.brandBadge}>
+                <Ionicons name="wallet" size={24} color="#fff" />
+              </View>
+              <TouchableOpacity
+                style={styles.themeBtn}
+                onPress={toggle}
+                accessibilityLabel="Toggle theme"
+              >
+                <Ionicons
+                  name={isDark ? "sunny" : "moon"}
+                  size={17}
+                  color={colors.heroText}
+                />
+              </TouchableOpacity>
+            </View>
+
+            <Text style={[styles.appName, { color: colors.heroText }]}>
+              SplitSmart
+            </Text>
+            <Text style={[styles.tagline, { color: colors.heroTextSub }]}>
+              Split bills effortlessly & stay on top of your daily budget.
+            </Text>
+          </View>
+
+          {/* ── Form Card ── */}
+          <View style={styles.body}>
+            <View
+              style={[
+                styles.card,
+                { backgroundColor: colors.surface },
+                shadow.md,
+              ]}
+            >
+              {/* Mode Toggle */}
+              <View
+                style={[styles.modeRow, { backgroundColor: colors.bgElevated }]}
+              >
+                {(
+                  [
+                    { key: "signin", label: "Sign In" },
+                    { key: "signup", label: "Create Account" },
+                  ] as const
+                ).map((item) => {
+                  const active = mode === item.key;
+                  return (
+                    <TouchableOpacity
+                      key={item.key}
+                      style={[
+                        styles.modeBtn,
+                        active && { backgroundColor: colors.surface },
+                        active && shadow.sm,
+                      ]}
+                      onPress={() => switchMode(item.key)}
+                      activeOpacity={0.85}
+                    >
+                      <Text
+                        style={[
+                          styles.modeText,
+                          { color: active ? colors.primary : colors.textSub },
+                        ]}
+                      >
+                        {item.label}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              <Text style={[styles.formTitle, { color: colors.text }]}>
+                {mode === "signin" ? "Welcome back" : "Get started"}
+              </Text>
+              <Text style={[styles.formSub, { color: colors.textSub }]}>
+                {mode === "signin"
+                  ? "Enter your email and password to continue."
+                  : "Create a local account to start tracking."}
+              </Text>
+
+              {error && (
+                <View
+                  style={[
+                    styles.errorBox,
+                    {
+                      backgroundColor: colors.dangerMuted,
+                      borderColor: colors.danger + "55",
+                    },
+                  ]}
+                >
+                  <Ionicons
+                    name="alert-circle-outline"
+                    size={16}
+                    color={colors.danger}
+                  />
+                  <Text style={[styles.errorText, { color: colors.danger }]}>
+                    {error}
+                  </Text>
+                </View>
+              )}
+
+              {mode === "signup" && (
+                <>
+                  <Text style={[styles.label, { color: colors.textSecondary }]}>
+                    Full Name
+                  </Text>
+                  <View
+                    style={[
+                      styles.inputWrap,
+                      {
+                        backgroundColor: colors.bg,
+                        borderColor: colors.border,
+                      },
+                    ]}
+                  >
+                    <Ionicons
+                      name="person-outline"
+                      size={18}
+                      color={colors.textMuted}
+                    />
+                    <TextInput
+                      style={[styles.input, { color: colors.text }]}
+                      placeholder="e.g. Aarav Sharma"
+                      placeholderTextColor={colors.textMuted}
+                      value={name}
+                      onChangeText={(t) => {
+                        setName(t);
+                        if (error) setError(null);
+                      }}
+                      autoCapitalize="words"
+                      returnKeyType="next"
+                    />
+                  </View>
+                </>
+              )}
+
+              <Text style={[styles.label, { color: colors.textSecondary }]}>
+                Email
+              </Text>
+              <View
+                style={[
+                  styles.inputWrap,
+                  {
+                    backgroundColor: colors.bg,
+                    borderColor: colors.border,
+                  },
+                ]}
+              >
+                <Ionicons
+                  name="mail-outline"
+                  size={18}
+                  color={colors.textMuted}
+                />
+                <TextInput
+                  style={[styles.input, { color: colors.text }]}
+                  placeholder="you@example.com"
+                  placeholderTextColor={colors.textMuted}
+                  value={email}
+                  onChangeText={(t) => {
+                    setEmail(t);
+                    if (error) setError(null);
+                  }}
+                  keyboardType="email-address"
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  returnKeyType="next"
+                />
+              </View>
+
+              <Text style={[styles.label, { color: colors.textSecondary }]}>
+                Password
+              </Text>
+              <View
+                style={[
+                  styles.inputWrap,
+                  {
+                    backgroundColor: colors.bg,
+                    borderColor: colors.border,
+                  },
+                ]}
+              >
+                <Ionicons
+                  name="lock-closed-outline"
+                  size={18}
+                  color={colors.textMuted}
+                />
+                <TextInput
+                  style={[styles.input, { color: colors.text }]}
+                  placeholder="At least 4 characters"
+                  placeholderTextColor={colors.textMuted}
+                  value={password}
+                  onChangeText={(t) => {
+                    setPassword(t);
+                    if (error) setError(null);
+                  }}
+                  secureTextEntry={!showPassword}
+                  autoCapitalize="none"
+                  returnKeyType="done"
+                  onSubmitEditing={handleSubmit}
+                />
+                <TouchableOpacity
+                  onPress={() => setShowPassword((prev) => !prev)}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
+                  <Ionicons
+                    name={showPassword ? "eye-off-outline" : "eye-outline"}
+                    size={18}
+                    color={colors.textMuted}
+                  />
+                </TouchableOpacity>
+              </View>
+
+              <TouchableOpacity
+                style={[
+                  styles.submitBtn,
+                  { backgroundColor: colors.primary },
+                  submitting && { opacity: 0.7 },
+                  shadow.sm,
+                ]}
+                onPress={handleSubmit}
+                disabled={submitting}
+                activeOpacity={0.85}
+              >
+                {submitting ? (
+                  <ActivityIndicator color="#fff" size="small" />
+                ) : (
+                  <>
+                    <Text style={styles.submitText}>
+                      {mode === "signin" ? "Sign In" : "Create Account"}
+                    </Text>
+                    <Ionicons name="arrow-forward" size={18} color="#fff" />
+                  </>
+                )}
+              </TouchableOpacity>
+            </View>
+
+            <Text style={[styles.hint, { color: colors.textMuted }]}>
+              Demo mode: sign in with any valid email and a 4+ character
+              password. Your session is saved locally on this device.
+            </Text>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { flex: 1 },
+  scroll: { flexGrow: 1, paddingBottom: Spacing.xl },
+
+  hero: {
+    paddingTop: 64,
+    paddingBottom: 48,
+    paddingHorizontal: Spacing.lg,
+    overflow: "hidden",
+  },
+  blob1: {
+    position: "absolute",
+    width: 240,
+    height: 240,
+    borderRadius: 120,
+    backgroundColor: "#ffffff10",
+    top: -80,
+    right: -60,
+  },
+  blob2: {
+    position: "absolute",
+    width: 120,
+    height: 120,
+    borderRadius: 60,
+    backgroundColor: "#00000014",
+    bottom: -30,
+    left: -20,
+  },
+  heroTop: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: Spacing.lg,
+  },
+  brandBadge: {
+    width: 48,
+    height: 48,
+    borderRadius: Radius.lg,
+    backgroundColor: "#ffffff24",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  themeBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "#00000022",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  appName: {
+    fontSize: 34,
+    fontWeight: "900",
+    letterSpacing: -0.5,
+  },
+  tagline: {
+    fontSize: 14,
+    lineHeight: 20,
+    marginTop: 6,
+    maxWidth: 300,
+  },
+
+  body: {
+    paddingHorizontal: Spacing.md,
+    marginTop: -24,
+  },
+  card: {
+    borderRadius: Radius.xl,
+    padding: Spacing.lg,
+  },
+  modeRow: {
+    flexDirection: "row",
+    borderRadius: Radius.lg,
+    padding: 4,
+    marginBottom: Spacing.lg,
+  },
+  modeBtn: {
+    flex: 1,
+    paddingVertical: 10,
+    borderRadius: Radius.md,
+    alignItems: "center",
+  },
+  modeText: {
+    fontSize: 13,
+    fontWeight: "700",
+  },
+  formTitle: {
+    fontSize: 22,
+    fontWeight: "800",
+  },
+  formSub: {
+    fontSize: 13,
+    marginTop: 4,
+    marginBottom: Spacing.md,
+  },
+
+  errorBox: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    marginBottom: Spacing.md,
+  },
+  errorText: {
+    flex: 1,
+    fontSize: 13,
+    fontWeight: "600",
+  },
+
+  label: {
+    fontSize: 13,
+    fontWeight: "600",
+    marginBottom: 6,
+  },
+  inputWrap: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 10,
+    borderRadius: Radius.md,
+    borderWidth: 1,
+    paddingHorizontal: 14,
+    height: 48,
+    marginBottom: Spacing.md,
+  },
+  input: {
+    flex: 1,
+    fontSize: 15,
+    paddingVertical: 0,
+  },
+
+  submitBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 8,
+    borderRadius: Radius.full,
+    paddingVertical: 15,
+    marginTop: Spacing.xs,
+  },
+  submitText: {
+    color: "#fff",
+    fontSize: 16,
+    fontWeight: "700",
+  },
+
+  hint: {
+    fontSize: 12,
+    textAlign: "center",
+    lineHeight: 18,
+    marginTop: Spacing.md,
+    paddingHorizontal: Spacing.md,
+  },
+});

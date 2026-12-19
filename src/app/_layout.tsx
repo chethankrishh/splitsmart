@@ -1,9 +1,11 @@
 import { Tabs } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
-import { View, StyleSheet } from "react-native";
+import { View, ActivityIndicator, StyleSheet } from "react-native";
 import { SplitterProvider } from "../context/SplitterContext";
 import { BudgetProvider } from "../context/BudgetContext";
 import { ThemeProvider, useTheme } from "../context/ThemeContext";
+import { AuthProvider, useAuth } from "../context/AuthContext";
+import LoginScreen from "../components/auth/LoginScreen";
 import { Radius } from "../utils/theme";
 
 function TabIcon({
@@ -32,19 +34,41 @@ function TabIcon({
 
 function AppTabs() {
   const { colors } = useTheme();
+  const { user, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.bg,
+        }}
+      >
+        <ActivityIndicator size="large" color={colors.primary} />
+      </View>
+    );
+  }
+
+  if (!user) {
+    return <LoginScreen />;
+  }
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarStyle: {
           backgroundColor: colors.tabBarBg,
-          borderTopWidth: 0,
+          borderTopWidth: 1,
+          borderTopColor: colors.border,
           height: 70,
           paddingBottom: 10,
           paddingTop: 8,
           shadowColor: "#000",
           shadowOffset: { width: 0, height: -4 },
-          shadowOpacity: 0.08,
+          shadowOpacity: 0.06,
           shadowRadius: 16,
           elevation: 16,
         },
@@ -100,11 +124,13 @@ function AppTabs() {
 export default function RootLayout() {
   return (
     <ThemeProvider>
-      <SplitterProvider>
-        <BudgetProvider>
-          <AppTabs />
-        </BudgetProvider>
-      </SplitterProvider>
+      <AuthProvider>
+        <SplitterProvider>
+          <BudgetProvider>
+            <AppTabs />
+          </BudgetProvider>
+        </SplitterProvider>
+      </AuthProvider>
     </ThemeProvider>
   );
 }

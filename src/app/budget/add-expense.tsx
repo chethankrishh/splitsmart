@@ -53,7 +53,7 @@ export default function AddExpenseScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.secondary} />
+      <StatusBar barStyle="light-content" />
       <View style={[styles.header, { backgroundColor: colors.secondary }]}>
         <View style={styles.headerDecor} />
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
@@ -72,7 +72,7 @@ export default function AddExpenseScreen() {
         <View
           style={[
             styles.amountCard,
-            { backgroundColor: colors.surface },
+            { backgroundColor: colors.surface, borderColor: colors.border },
             shadow.md,
           ]}
         >
@@ -226,6 +226,8 @@ const styles = StyleSheet.create({
     paddingTop: 50,
     paddingBottom: 24,
     paddingHorizontal: Spacing.md,
+    borderBottomLeftRadius: Radius.xl,
+    borderBottomRightRadius: Radius.xl,
     overflow: "hidden",
   },
   headerDecor: {
@@ -242,6 +244,7 @@ const styles = StyleSheet.create({
   headerSub: { color: "#ffffffaa", fontSize: 13, marginTop: 4 },
   amountCard: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     padding: Spacing.lg,
     alignItems: "center",
     marginBottom: Spacing.md,

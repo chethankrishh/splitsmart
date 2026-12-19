@@ -5,8 +5,10 @@ import {
   StyleSheet,
   TouchableOpacity,
   StatusBar,
-  Dimensions,
+  useWindowDimensions,
   Animated,
+  Alert,
+  Platform,
 } from "react-native";
 import { useEffect, useRef } from "react";
 import { useRouter } from "expo-router";
@@ -14,13 +16,13 @@ import { Ionicons } from "@expo/vector-icons";
 import { useSplitter } from "../context/SplitterContext";
 import { useBudget } from "../context/BudgetContext";
 import { useTheme } from "../context/ThemeContext";
+import { useAuth } from "../context/AuthContext";
 import { formatCurrency } from "../utils/currency";
 import { today, startOfMonth, formatDate } from "../utils/date";
 import { computeBalances } from "../utils/splitAlgorithm";
 import { Radius, Spacing } from "../utils/theme";
 
-const { width } = Dimensions.get("window");
-const CARD_W = (width - Spacing.md * 2 - Spacing.sm) / 2;
+// Responsive card width is computed inside Dashboard via useWindowDimensions()
 
 // ─── greeting ─────────────────────────────────────────────────────────────────
 function getGreeting() {
@@ -110,6 +112,7 @@ function StatCard({
   icon,
   bg,
   sub,
+  cardWidth,
   onPress,
 }: {
   value: string;
@@ -117,11 +120,12 @@ function StatCard({
   sub: string;
   icon: React.ComponentProps<typeof Ionicons>["name"];
   bg: string;
+  cardWidth: number;
   onPress: () => void;
 }) {
   const scale = useRef(new Animated.Value(1)).current;
   const pi = () =>
-    Animated.spring(scale, { toValue: 0.93, useNativeDriver: true }).start();
+    Animated.spring(scale, { toValue: 0.94, useNativeDriver: true }).start();
   const po = () =>
     Animated.spring(scale, {
       toValue: 1,
@@ -129,7 +133,7 @@ function StatCard({
       friction: 4,
     }).start();
   return (
-    <Animated.View style={{ transform: [{ scale }], width: CARD_W }}>
+    <Animated.View style={{ transform: [{ scale }], width: cardWidth }}>
       <TouchableOpacity
         style={[s.statCard, { backgroundColor: bg }]}
         onPress={onPress}
@@ -139,11 +143,15 @@ function StatCard({
       >
         <View style={s.statTop}>
           <View style={s.statIcon}>
-            <Ionicons name={icon} size={16} color="#fff" />
+            <Ionicons name={icon} size={17} color="#fff" />
           </View>
-          <Text style={s.statSub}>{sub}</Text>
+          <View style={s.statSubPill}>
+            <Text style={s.statSub}>{sub}</Text>
+          </View>
         </View>
-        <Text style={s.statVal}>{value}</Text>
+        <Text style={s.statVal} numberOfLines={1} adjustsFontSizeToFit>
+          {value}
+        </Text>
         <Text style={s.statLbl}>{label}</Text>
       </TouchableOpacity>
     </Animated.View>
@@ -184,7 +192,10 @@ function ActionTile({
         ]}
       >
         <TouchableOpacity
-          style={[s.actionTile, { backgroundColor: colors.surface }]}
+          style={[
+            s.actionTile,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
           onPress={onPress}
           onPressIn={pi}
           onPressOut={po}
@@ -270,8 +281,28 @@ function AnimatedBar({
 export default function Dashboard() {
   const router = useRouter();
   const { colors, isDark, shadow, toggle } = useTheme();
+  const { user, logout } = useAuth();
   const { groups, expenses: splitterExpenses } = useSplitter();
   const { categories, expenses: budgetExpenses } = useBudget();
+
+  const firstName = user?.name?.split(" ")[0] ?? "";
+
+  function handleLogout() {
+    if (Platform.OS === "web") {
+      if (typeof window !== "undefined" && window.confirm("Sign out of SplitSmart?")) {
+        void logout();
+      }
+      return;
+    }
+    Alert.alert("Sign Out", "Are you sure you want to sign out?", [
+      { text: "Cancel", style: "cancel" },
+      { text: "Sign Out", style: "destructive", onPress: () => void logout() },
+    ]);
+  }
+
+  const { width } = useWindowDimensions();
+  const contentWidth = Math.min(width, 640);
+  const cardWidth = (contentWidth - Spacing.md * 2 - Spacing.sm) / 2;
 
   const totalOwed = groups.reduce((sum, g) => {
     const bal = computeBalances(
@@ -285,7 +316,9 @@ export default function Dashboard() {
   const monthlySpend = budgetExpenses
     .filter((e) => e.date >= monthStart)
     .reduce((a, e) => a + e.amount, 0);
-  const monthlyLimit = categories.reduce((a, c) => a + c.limit, 0);
+  const monthlyLimit = categories
+    .filter((c) => c.period === "monthly")
+    .reduce((a, c) => a + c.limit, 0);
   const budgetPct =
     monthlyLimit > 0
       ? Math.min(Math.round((monthlySpend / monthlyLimit) * 100), 100)
@@ -339,7 +372,7 @@ export default function Dashboard() {
 
   return (
     <View style={{ flex: 1, backgroundColor: C.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor={C.primary} />
+      <StatusBar barStyle="light-content" />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -355,22 +388,37 @@ export default function Dashboard() {
             <View style={s.heroTopRow}>
               <View>
                 <Text style={[s.greetLine, { color: C.heroText }]}>
-                  {greetText} {emoji}
+                  {greetText}
+                  {firstName ? `, ${firstName}` : ""} {emoji}
                 </Text>
                 <Text style={[s.greetSub, { color: C.heroTextSub }]}>
                   {greetSub}
                 </Text>
               </View>
-              <TouchableOpacity
-                style={[s.toggleBtn, { backgroundColor: "#00000022" }]}
-                onPress={toggle}
-              >
-                <Ionicons
-                  name={isDark ? "sunny" : "moon"}
-                  size={17}
-                  color={C.heroText}
-                />
-              </TouchableOpacity>
+              <View style={{ flexDirection: "row", gap: 8 }}>
+                <TouchableOpacity
+                  style={[s.toggleBtn, { backgroundColor: "#00000022" }]}
+                  onPress={toggle}
+                  accessibilityLabel="Toggle theme"
+                >
+                  <Ionicons
+                    name={isDark ? "sunny" : "moon"}
+                    size={17}
+                    color={C.heroText}
+                  />
+                </TouchableOpacity>
+                <TouchableOpacity
+                  style={[s.toggleBtn, { backgroundColor: "#00000022" }]}
+                  onPress={handleLogout}
+                  accessibilityLabel="Sign out"
+                >
+                  <Ionicons
+                    name="log-out-outline"
+                    size={17}
+                    color={C.heroText}
+                  />
+                </TouchableOpacity>
+              </View>
             </View>
           </FadeIn>
 
@@ -410,9 +458,13 @@ export default function Dashboard() {
         </View>
 
         {/* ════ TODAY BANNER ════ */}
-        <FadeIn delay={200} style={[s.px, { marginTop: Spacing.lg }]}>
+        <FadeIn delay={200} style={[s.px, s.contentMax, { marginTop: -22 }]}>
           <View
-            style={[s.todayCard, { backgroundColor: C.surface }, shadow.md]}
+            style={[
+              s.todayCard,
+              { backgroundColor: C.surface, borderColor: C.border },
+              shadow.md,
+            ]}
           >
             <View style={s.todayHalf}>
               <Text style={[s.todayLbl, { color: C.textMuted }]}>
@@ -448,7 +500,7 @@ export default function Dashboard() {
         </FadeIn>
 
         {/* ════ STAT CARDS ════ */}
-        <View style={[s.px, { marginTop: Spacing.lg }]}>
+        <View style={[s.px, s.contentMax, { marginTop: Spacing.lg }]}>
           <Text style={[s.sectionTitle, { color: C.text }]}>Overview</Text>
           <FadeIn delay={260}>
             <View style={s.cardGrid}>
@@ -458,6 +510,7 @@ export default function Dashboard() {
                 sub="Splitter"
                 icon="people"
                 bg={C.card1}
+                cardWidth={cardWidth}
                 onPress={() => router.push("/splitter")}
               />
               <StatCard
@@ -466,6 +519,7 @@ export default function Dashboard() {
                 sub="Pending"
                 icon="cash"
                 bg={C.card2}
+                cardWidth={cardWidth}
                 onPress={() => router.push("/splitter")}
               />
               <StatCard
@@ -478,6 +532,7 @@ export default function Dashboard() {
                 }
                 icon="pie-chart"
                 bg={C.card3}
+                cardWidth={cardWidth}
                 onPress={() => router.push("/budget")}
               />
               <StatCard
@@ -486,6 +541,7 @@ export default function Dashboard() {
                 sub="This month"
                 icon="trending-up"
                 bg={C.card4}
+                cardWidth={cardWidth}
                 onPress={() => router.push("/budget")}
               />
             </View>
@@ -494,9 +550,13 @@ export default function Dashboard() {
 
         {/* ════ BUDGET BAR ════ */}
         {monthlyLimit > 0 && (
-          <FadeIn delay={320} style={[s.px, { marginTop: Spacing.lg }]}>
+          <FadeIn delay={320} style={[s.px, s.contentMax, { marginTop: Spacing.lg }]}>
             <View
-              style={[s.budgetCard, { backgroundColor: C.surface }, shadow.sm]}
+              style={[
+                s.budgetCard,
+                { backgroundColor: C.surface, borderColor: C.border },
+                shadow.sm,
+              ]}
             >
               <View style={s.budgetTop}>
                 <Text style={[s.budgetTitle, { color: C.text }]}>
@@ -527,7 +587,7 @@ export default function Dashboard() {
         )}
 
         {/* ════ QUICK ACTIONS ════ */}
-        <View style={[s.px, { marginTop: Spacing.lg }]}>
+        <View style={[s.px, s.contentMax, { marginTop: Spacing.lg }]}>
           <Text style={[s.sectionTitle, { color: C.text }]}>Quick Actions</Text>
           <View style={s.actionRow}>
             <ActionTile
@@ -563,7 +623,7 @@ export default function Dashboard() {
 
         {/* ════ RECENT ACTIVITY ════ */}
         {hasActivity && (
-          <FadeIn delay={500} style={[s.px, { marginTop: Spacing.lg }]}>
+          <FadeIn delay={500} style={[s.px, s.contentMax, { marginTop: Spacing.lg }]}>
             <View style={s.sectionHeader}>
               <Text style={[s.sectionTitle, { color: C.text }]}>
                 Recent Activity
@@ -575,7 +635,7 @@ export default function Dashboard() {
             <View
               style={[
                 s.activityCard,
-                { backgroundColor: C.surface },
+                { backgroundColor: C.surface, borderColor: C.border },
                 shadow.sm,
               ]}
             >
@@ -676,12 +736,15 @@ export default function Dashboard() {
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
   px: { paddingHorizontal: Spacing.md },
+  contentMax: { width: "100%", maxWidth: 640, alignSelf: "center" },
 
   // Hero — all text colors injected inline from theme tokens
   hero: {
-    paddingTop: 54,
-    paddingBottom: 28,
+    paddingTop: 56,
+    paddingBottom: 46,
     paddingHorizontal: Spacing.md,
+    borderBottomLeftRadius: Radius.xxl,
+    borderBottomRightRadius: Radius.xxl,
     overflow: "hidden",
   },
   blob1: {
@@ -738,30 +801,39 @@ const s = StyleSheet.create({
     alignItems: "center",
     gap: 6,
     borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: "#ffffff24",
     paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingVertical: 11,
     flex: 1,
   },
-  pillVal: { fontSize: 17, fontWeight: "400" },
-  pillLbl: { fontSize: 11, marginLeft: 2 },
+  pillVal: { fontSize: 16, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  pillLbl: { fontSize: 11, fontWeight: "500", marginLeft: 2 },
 
   // Today
   todayCard: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingVertical: Spacing.md,
+    paddingHorizontal: Spacing.sm,
   },
   todayHalf: { flex: 1, alignItems: "center" },
-  todayDivider: { width: 1, height: 44 },
-  todayLbl: { fontSize: 10, fontWeight: "700", letterSpacing: 0.6 },
-  todayVal: { fontSize: 22, fontWeight: "400", marginTop: 4 },
+  todayDivider: { width: 1, height: 42 },
+  todayLbl: { fontSize: 10, fontWeight: "700", letterSpacing: 0.8 },
+  todayVal: {
+    fontSize: 21,
+    fontWeight: "800",
+    marginTop: 4,
+    fontVariant: ["tabular-nums"],
+  },
   pctBadge: {
     borderRadius: Radius.full,
-    paddingHorizontal: 7,
+    paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  pctBadgeTxt: { fontSize: 12, fontWeight: "500" },
+  pctBadgeTxt: { fontSize: 11, fontWeight: "700" },
 
   // Stat cards — text always white on colored bg
   cardGrid: { flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm },
@@ -770,27 +842,38 @@ const s = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 12,
+    marginBottom: 14,
   },
   statIcon: {
-    width: 34,
-    height: 34,
-    borderRadius: 10,
-    backgroundColor: "#ffffff22",
+    width: 36,
+    height: 36,
+    borderRadius: 12,
+    backgroundColor: "#ffffff26",
     alignItems: "center",
     justifyContent: "center",
   },
-  statSub: { color: "#ffffffAA", fontSize: 10, fontWeight: "500" },
-  statVal: { color: "#ffffff", fontSize: 22, fontWeight: "400" },
+  statSubPill: {
+    backgroundColor: "#00000018",
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: Radius.full,
+  },
+  statSub: { color: "#ffffffEE", fontSize: 10, fontWeight: "600" },
+  statVal: {
+    color: "#ffffff",
+    fontSize: 22,
+    fontWeight: "800",
+    fontVariant: ["tabular-nums"],
+  },
   statLbl: {
     color: "#ffffffCC",
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: "600",
     marginTop: 3,
   },
 
   // Budget bar
-  budgetCard: { borderRadius: Radius.xl, padding: Spacing.md },
+  budgetCard: { borderRadius: Radius.xl, borderWidth: 1, padding: Spacing.md },
   budgetTop: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -798,63 +881,72 @@ const s = StyleSheet.create({
     marginBottom: 12,
   },
   budgetTitle: { fontSize: 15, fontWeight: "700" },
-  budgetLink: { fontSize: 13, fontWeight: "600" },
+  budgetLink: { fontSize: 13, fontWeight: "700" },
   barTrack: { height: 10, borderRadius: 5, overflow: "hidden" },
   barFill: { height: "100%", borderRadius: 5 },
   budgetBottom: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 8,
+    marginTop: 10,
   },
-  budgetRemaining: { fontSize: 13, fontWeight: "400" },
-  budgetPct: { fontSize: 13, fontWeight: "500" },
+  budgetRemaining: { fontSize: 13, fontWeight: "500" },
+  budgetPct: { fontSize: 13, fontWeight: "700" },
 
   // Actions
-  sectionTitle: { fontSize: 16, fontWeight: "700", marginBottom: Spacing.sm },
+  sectionTitle: { fontSize: 16, fontWeight: "800", marginBottom: Spacing.sm, letterSpacing: -0.2 },
   sectionHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: Spacing.sm,
   },
-  seeAll: { fontSize: 13, fontWeight: "600" },
+  seeAll: { fontSize: 13, fontWeight: "700" },
   actionRow: { flexDirection: "row", gap: Spacing.sm },
   actionTile: {
     flex: 1,
     alignItems: "center",
-    paddingVertical: 14,
+    justifyContent: "center",
+    paddingVertical: 15,
+    paddingHorizontal: 4,
     borderRadius: Radius.xl,
+    borderWidth: 1,
     gap: 8,
+    minHeight: 96,
   },
   actionIcon: {
-    width: 46,
-    height: 46,
-    borderRadius: 15,
+    width: 44,
+    height: 44,
+    borderRadius: 14,
     alignItems: "center",
     justifyContent: "center",
   },
-  actionLbl: { fontSize: 11, fontWeight: "700" },
+  actionLbl: { fontSize: 11, fontWeight: "700", textAlign: "center" },
 
   // Activity
-  activityCard: { borderRadius: Radius.xl, overflow: "hidden" },
+  activityCard: { borderRadius: Radius.xl, borderWidth: 1, overflow: "hidden" },
   recentRow: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: Spacing.md,
-    paddingVertical: 11,
+    paddingVertical: 12,
   },
   recentIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: 10,
+    width: 38,
+    height: 38,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 12,
   },
   recentInfo: { flex: 1 },
-  recentTitle: { fontSize: 14, fontWeight: "600" },
-  recentSub: { fontSize: 11, marginTop: 2 },
-  recentAmt: { fontSize: 15, fontWeight: "400", marginLeft: 8 },
+  recentTitle: { fontSize: 14, fontWeight: "700" },
+  recentSub: { fontSize: 12, marginTop: 2 },
+  recentAmt: {
+    fontSize: 15,
+    fontWeight: "700",
+    marginLeft: 8,
+    fontVariant: ["tabular-nums"],
+  },
   divider: { height: 1 },
   seeAllRow: {
     flexDirection: "row",

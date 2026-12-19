@@ -69,7 +69,7 @@ export default function CategoriesScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.accent} />
+      <StatusBar barStyle="light-content" />
       <View style={[styles.header, { backgroundColor: colors.accent }]}>
         <View style={styles.headerDecor} />
         <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
@@ -109,7 +109,7 @@ export default function CategoriesScreen() {
                 key={cat.id}
                 style={[
                   styles.catCard,
-                  { backgroundColor: colors.surface },
+                  { backgroundColor: colors.surface, borderColor: colors.border },
                   shadow.sm,
                 ]}
               >
@@ -316,6 +316,8 @@ const styles = StyleSheet.create({
     paddingTop: 50,
     paddingBottom: 20,
     paddingHorizontal: Spacing.md,
+    borderBottomLeftRadius: Radius.xl,
+    borderBottomRightRadius: Radius.xl,
     overflow: "hidden",
   },
   headerDecor: {
@@ -332,6 +334,7 @@ const styles = StyleSheet.create({
   headerSub: { color: "#ffffffaa", fontSize: 13, marginTop: 4 },
   catCard: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
     padding: Spacing.md,
@@ -346,7 +349,7 @@ const styles = StyleSheet.create({
   },
   catName: { fontSize: 15, fontWeight: "700" },
   catPeriod: { fontSize: 12, marginTop: 2 },
-  catLimit: { fontSize: 16, fontWeight: "800", marginRight: 8 },
+  catLimit: { fontSize: 16, fontWeight: "800", marginRight: 8, fontVariant: ["tabular-nums"] },
   empty: { alignItems: "center", paddingTop: 80 },
   emptyIcon: {
     width: 72,

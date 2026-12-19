@@ -48,13 +48,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     AsyncStorage.setItem(STORAGE_KEY, m);
   }, []);
 
-  const toggle = useCallback(() => {
-    setMode(isDark ? 'light' : 'dark');
-  }, [mode, systemScheme]); // eslint-disable-line react-hooks/exhaustive-deps
-
   // Resolve whether dark is actually active
   const isDark =
     mode === 'dark' || (mode === 'system' && systemScheme === 'dark');
+
+  const toggle = useCallback(() => {
+    setMode(isDark ? 'light' : 'dark');
+  }, [isDark, setMode]);
 
   const colors = isDark ? DarkColors : LightColors;
   const shadow = makeShadow(isDark);

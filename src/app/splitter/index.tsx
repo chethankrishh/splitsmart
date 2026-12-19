@@ -46,7 +46,11 @@ function GroupCard({
   const bg = GROUP_BG[group.name.charCodeAt(0) % GROUP_BG.length];
   return (
     <TouchableOpacity
-      style={[styles.groupCard, { backgroundColor: colors.surface }, shadow.md]}
+      style={[
+        styles.groupCard,
+        { backgroundColor: colors.surface, borderColor: colors.border },
+        shadow.sm,
+      ]}
       onPress={onPress}
       activeOpacity={0.88}
     >
@@ -137,7 +141,7 @@ export default function SplitterScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.primary }]}>
@@ -315,6 +319,8 @@ const styles = StyleSheet.create({
     paddingTop: 56,
     paddingBottom: 24,
     paddingHorizontal: Spacing.md,
+    borderBottomLeftRadius: Radius.xl,
+    borderBottomRightRadius: Radius.xl,
     overflow: "hidden",
   },
   headerDecor: {
@@ -341,6 +347,7 @@ const styles = StyleSheet.create({
 
   groupCard: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
     padding: Spacing.md,
@@ -369,7 +376,7 @@ const styles = StyleSheet.create({
   },
   expBadgeText: { fontSize: 10, fontWeight: "600" },
   groupRight: { alignItems: "flex-end", marginRight: 12 },
-  groupAmount: { ...Typography.base, fontWeight: "800" },
+  groupAmount: { ...Typography.base, fontWeight: "800", fontVariant: ["tabular-nums"] },
   groupAmountLabel: { fontSize: 11 },
   deleteBtn: { padding: 4 },
 

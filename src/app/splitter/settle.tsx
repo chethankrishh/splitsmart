@@ -28,7 +28,7 @@ export default function SettleScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.bg }}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* Header */}
       <View style={[styles.header, { backgroundColor: colors.primary }]}>
@@ -78,7 +78,7 @@ export default function SettleScreen() {
                 key={i}
                 style={[
                   styles.card,
-                  { backgroundColor: colors.surface },
+                  { backgroundColor: colors.surface, borderColor: colors.border },
                   shadow.sm,
                 ]}
               >
@@ -167,6 +167,8 @@ const styles = StyleSheet.create({
     paddingTop: 50,
     paddingBottom: 24,
     paddingHorizontal: Spacing.md,
+    borderBottomLeftRadius: Radius.xl,
+    borderBottomRightRadius: Radius.xl,
     overflow: "hidden",
   },
   decor: {
@@ -185,6 +187,7 @@ const styles = StyleSheet.create({
   hint: { fontSize: 13, marginBottom: Spacing.sm },
   card: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     padding: Spacing.md,
     marginBottom: Spacing.sm,
   },
@@ -212,7 +215,7 @@ const styles = StyleSheet.create({
   avatarText: { color: "#fff", fontWeight: "800", fontSize: 18 },
   name: { fontSize: 13, fontWeight: "600" },
   middle: { alignItems: "center", gap: 4, paddingHorizontal: 8 },
-  amount: { fontSize: 16, fontWeight: "800" },
+  amount: { fontSize: 16, fontWeight: "800", fontVariant: ["tabular-nums"] },
   caption: { fontSize: 12, textAlign: "center" },
   empty: { alignItems: "center", paddingTop: 80, gap: 12 },
   emptyIcon: {

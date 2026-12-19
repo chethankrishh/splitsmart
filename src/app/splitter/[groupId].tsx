@@ -168,7 +168,7 @@ export default function GroupDetailScreen() {
   // ─────────────────────────────────────────────────────────────────────────
   return (
     <View style={styles.root}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.primary} />
+      <StatusBar barStyle="light-content" />
 
       {/* ── Header ── */}
       <View style={styles.header}>
@@ -724,6 +724,8 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       paddingTop: 50,
       paddingBottom: 0,
       paddingHorizontal: Spacing.md,
+      borderBottomLeftRadius: Radius.xl,
+      borderBottomRightRadius: Radius.xl,
       overflow: "hidden",
     },
     headerDecor: {
@@ -799,7 +801,9 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
 
     expCard: {
       backgroundColor: c.surface,
-      borderRadius: Radius.lg,
+      borderRadius: Radius.xl,
+      borderWidth: 1,
+      borderColor: c.border,
       flexDirection: "row",
       alignItems: "flex-start",
       padding: Spacing.md,
@@ -843,11 +847,13 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
     },
     customBadgeText: { fontSize: 11, color: c.accentPurple, fontWeight: "600" },
     expRight: { alignItems: "flex-end", gap: 6, paddingTop: 2 },
-    expAmount: { fontSize: 17, fontWeight: "800", color: c.text },
+    expAmount: { fontSize: 17, fontWeight: "800", color: c.text, fontVariant: ["tabular-nums"] },
 
     balanceRow: {
       backgroundColor: c.surface,
-      borderRadius: Radius.lg,
+      borderRadius: Radius.xl,
+      borderWidth: 1,
+      borderColor: c.border,
       flexDirection: "row",
       alignItems: "center",
       padding: Spacing.md,

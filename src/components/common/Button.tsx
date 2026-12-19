@@ -1,4 +1,6 @@
 import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
+import { useTheme } from '../../context/ThemeContext';
+import { Radius } from '../../utils/theme';
 
 interface Props {
   label: string;
@@ -10,14 +12,29 @@ interface Props {
 }
 
 export function Button({ label, onPress, variant = 'primary', style, textStyle, disabled }: Props) {
+  const { colors, shadow } = useTheme();
+
+  const variantStyle: ViewStyle =
+    variant === 'primary'
+      ? { backgroundColor: colors.primary, ...shadow.sm }
+      : variant === 'secondary'
+        ? {
+            backgroundColor: colors.primaryMuted,
+            borderWidth: 1,
+            borderColor: colors.primary + '55',
+          }
+        : { backgroundColor: 'transparent' };
+
+  const labelColor = variant === 'primary' ? '#FFFFFF' : colors.primary;
+
   return (
     <TouchableOpacity
-      style={[styles.base, styles[variant], disabled && styles.disabled, style]}
+      style={[styles.base, variantStyle, disabled && styles.disabled, style]}
       onPress={onPress}
-      activeOpacity={0.8}
+      activeOpacity={0.82}
       disabled={disabled}
     >
-      <Text style={[styles.label, variant === 'primary' ? styles.labelPrimary : styles.labelAlt, textStyle]}>
+      <Text style={[styles.label, { color: labelColor }, textStyle]}>
         {label}
       </Text>
     </TouchableOpacity>
@@ -25,12 +42,13 @@ export function Button({ label, onPress, variant = 'primary', style, textStyle, 
 }
 
 const styles = StyleSheet.create({
-  base: { paddingVertical: 12, paddingHorizontal: 24, borderRadius: 10, alignItems: 'center' },
-  primary: { backgroundColor: '#5c6bc0' },
-  secondary: { backgroundColor: '#e8eaf6', borderWidth: 1, borderColor: '#5c6bc0' },
-  ghost: { backgroundColor: 'transparent' },
-  disabled: { opacity: 0.4 },
-  label: { fontSize: 15, fontWeight: '600' },
-  labelPrimary: { color: '#fff' },
-  labelAlt: { color: '#5c6bc0' },
+  base: {
+    paddingVertical: 13,
+    paddingHorizontal: 24,
+    borderRadius: Radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disabled: { opacity: 0.45 },
+  label: { fontSize: 15, fontWeight: '700', letterSpacing: 0.1 },
 });
