@@ -12,7 +12,7 @@ import { useSplitter } from "../../context/SplitterContext";
 import { useTheme } from "../../context/ThemeContext";
 import { computeBalances, simplifyDebts } from "../../utils/splitAlgorithm";
 import { formatCurrency } from "../../utils/currency";
-import { Radius, Spacing } from "../../utils/theme";
+import { Fonts, Radius, Spacing } from "../../utils/theme";
 import { FadeSlideIn } from "../../components/common/AnimatedPrimitives";
 
 export default function SettleScreen() {
@@ -183,10 +183,10 @@ const styles = StyleSheet.create({
     right: -20,
   },
   backBtn: { marginBottom: 8 },
-  headerTitle: { color: "#fff", fontSize: 24, fontWeight: "800" },
-  headerSub: { color: "#ffffffaa", fontSize: 13, marginTop: 4 },
+  headerTitle: { color: "#fff", fontSize: 24, fontFamily: Fonts.extrabold },
+  headerSub: { color: "#ffffffaa", fontSize: 13, fontFamily: Fonts.regular, marginTop: 4 },
   scroll: { padding: Spacing.md },
-  hint: { fontSize: 13, marginBottom: Spacing.sm },
+  hint: { fontSize: 13, fontFamily: Fonts.regular, marginBottom: Spacing.sm },
   card: {
     borderRadius: Radius.xl,
     borderWidth: 1,
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     marginBottom: 12,
   },
-  groupBadgeText: { fontSize: 11, fontWeight: "700" },
+  groupBadgeText: { fontSize: 11, fontFamily: Fonts.bold },
   row: { flexDirection: "row", alignItems: "center", marginBottom: 8 },
   person: { flex: 1, alignItems: "center", gap: 6 },
   personRight: { alignItems: "center" },
@@ -214,11 +214,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  avatarText: { color: "#fff", fontWeight: "800", fontSize: 18 },
-  name: { fontSize: 13, fontWeight: "600" },
+  avatarText: { color: "#fff", fontFamily: Fonts.extrabold, fontSize: 18 },
+  name: { fontSize: 13, fontFamily: Fonts.semibold },
   middle: { alignItems: "center", gap: 4, paddingHorizontal: 8 },
-  amount: { fontSize: 16, fontWeight: "800", fontVariant: ["tabular-nums"] },
-  caption: { fontSize: 12, textAlign: "center" },
+  amount: { fontSize: 16, fontFamily: Fonts.extrabold, fontVariant: ["tabular-nums"] },
+  caption: { fontSize: 12, fontFamily: Fonts.regular, textAlign: "center" },
   empty: { alignItems: "center", paddingTop: 80, gap: 12 },
   emptyIcon: {
     width: 80,
@@ -227,10 +227,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  emptyTitle: { fontSize: 20, fontWeight: "800" },
+  emptyTitle: { fontSize: 20, fontFamily: Fonts.extrabold },
   emptySub: {
     textAlign: "center",
     fontSize: 14,
+    fontFamily: Fonts.regular,
     lineHeight: 20,
     paddingHorizontal: 24,
   },

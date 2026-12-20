@@ -1,4 +1,14 @@
+import { useEffect } from "react";
 import { Tabs } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import {
+  useFonts,
+  PlusJakartaSans_400Regular,
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+} from "@expo-google-fonts/plus-jakarta-sans";
 import { Ionicons } from "@expo/vector-icons";
 import { View, ActivityIndicator, StyleSheet } from "react-native";
 import { SplitterProvider } from "../context/SplitterContext";
@@ -6,7 +16,9 @@ import { BudgetProvider } from "../context/BudgetContext";
 import { ThemeProvider, useTheme } from "../context/ThemeContext";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import LoginScreen from "../components/auth/LoginScreen";
-import { Radius } from "../utils/theme";
+import { Fonts, Radius } from "../utils/theme";
+
+SplashScreen.preventAutoHideAsync();
 
 function TabIcon({
   name,
@@ -74,7 +86,7 @@ function AppTabs() {
         },
         tabBarLabelStyle: {
           fontSize: 11,
-          fontWeight: "600",
+          fontFamily: Fonts.semibold,
           marginTop: 2,
         },
         tabBarActiveTintColor: colors.tabIconActive,
@@ -122,6 +134,24 @@ function AppTabs() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
+  });
+
+  useEffect(() => {
+    if (fontsLoaded || fontError) {
+      SplashScreen.hideAsync();
+    }
+  }, [fontsLoaded, fontError]);
+
+  if (!fontsLoaded && !fontError) {
+    return null;
+  }
+
   return (
     <ThemeProvider>
       <AuthProvider>

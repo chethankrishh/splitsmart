@@ -15,7 +15,7 @@ import { useBudget } from "../../context/BudgetContext";
 import { useTheme } from "../../context/ThemeContext";
 import { formatCurrency } from "../../utils/currency";
 import { today } from "../../utils/date";
-import { Radius, Spacing } from "../../utils/theme";
+import { Fonts, Radius, Spacing } from "../../utils/theme";
 import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { BudgetExpense } from "../../types/budget";
 
@@ -135,7 +135,7 @@ export default function AddExpenseScreen() {
               size={18}
               color={colors.accent}
             />
-            <Text style={{ color: colors.accent, fontWeight: "600" }}>
+            <Text style={{ color: colors.accent, fontFamily: Fonts.semibold }}>
               Add categories first
             </Text>
           </TouchableOpacity>
@@ -164,7 +164,7 @@ export default function AddExpenseScreen() {
                   style={{
                     color: categoryId === cat.id ? "#fff" : colors.textSub,
                     fontSize: 13,
-                    fontWeight: "600",
+                    fontFamily: Fonts.semibold,
                   }}
                 >
                   {cat.name}
@@ -242,8 +242,8 @@ const styles = StyleSheet.create({
     right: -20,
   },
   backBtn: { marginBottom: 8 },
-  headerTitle: { color: "#fff", fontSize: 24, fontWeight: "800" },
-  headerSub: { color: "#ffffffaa", fontSize: 13, marginTop: 4 },
+  headerTitle: { color: "#fff", fontSize: 24, fontFamily: Fonts.extrabold },
+  headerSub: { color: "#ffffffaa", fontSize: 13, fontFamily: Fonts.regular, marginTop: 4 },
   amountCard: {
     borderRadius: Radius.xl,
     borderWidth: 1,
@@ -251,22 +251,23 @@ const styles = StyleSheet.create({
     alignItems: "center",
     marginBottom: Spacing.md,
   },
-  amountLabel: { fontSize: 13, fontWeight: "600", marginBottom: 8 },
+  amountLabel: { fontSize: 13, fontFamily: Fonts.semibold, marginBottom: 8 },
   amountRow: { flexDirection: "row", alignItems: "center" },
-  rupee: { fontSize: 32, fontWeight: "700", marginRight: 4 },
+  rupee: { fontSize: 32, fontFamily: Fonts.bold, marginRight: 4 },
   amountInput: {
     fontSize: 48,
-    fontWeight: "800",
+    fontFamily: Fonts.extrabold,
     minWidth: 160,
     textAlign: "center",
   },
-  amountWords: { fontSize: 13, marginTop: 4 },
-  lbl: { fontSize: 14, fontWeight: "700", marginBottom: 8 },
+  amountWords: { fontSize: 13, fontFamily: Fonts.regular, marginTop: 4 },
+  lbl: { fontSize: 14, fontFamily: Fonts.bold, marginBottom: 8 },
   input: {
     borderRadius: Radius.md,
     paddingHorizontal: 16,
     paddingVertical: 14,
     fontSize: 15,
+    fontFamily: Fonts.regular,
     borderWidth: 1.5,
     marginBottom: Spacing.md,
   },
@@ -311,8 +312,8 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  catInfoName: { fontSize: 15, fontWeight: "700" },
-  catInfoLimit: { fontSize: 12, marginTop: 2 },
+  catInfoName: { fontSize: 15, fontFamily: Fonts.bold },
+  catInfoLimit: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2 },
   saveBtn: {
     flexDirection: "row",
     alignItems: "center",
@@ -322,5 +323,5 @@ const styles = StyleSheet.create({
     borderRadius: Radius.full,
     marginTop: Spacing.sm,
   },
-  saveBtnText: { color: "#fff", fontSize: 16, fontWeight: "800" },
+  saveBtnText: { color: "#fff", fontSize: 16, fontFamily: Fonts.extrabold },
 });

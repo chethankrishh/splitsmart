@@ -43,15 +43,23 @@ export const Spacing = {
   xs: 4, sm: 8, md: 16, lg: 24, xl: 32, xxl: 48,
 };
 
+export const Fonts = {
+  regular:   'PlusJakartaSans_400Regular',
+  medium:    'PlusJakartaSans_500Medium',
+  semibold:  'PlusJakartaSans_600SemiBold',
+  bold:      'PlusJakartaSans_700Bold',
+  extrabold: 'PlusJakartaSans_800ExtraBold',
+} as const;
+
 export const Typography = {
-  xs:   { fontSize: 11, lineHeight: 16 },
-  sm:   { fontSize: 13, lineHeight: 18 },
-  base: { fontSize: 15, lineHeight: 22 },
-  md:   { fontSize: 17, lineHeight: 24 },
-  lg:   { fontSize: 20, lineHeight: 28 },
-  xl:   { fontSize: 24, lineHeight: 32 },
-  xxl:  { fontSize: 30, lineHeight: 38 },
-  xxxl: { fontSize: 36, lineHeight: 44 },
+  xs:   { fontSize: 11, lineHeight: 16, fontFamily: Fonts.regular },
+  sm:   { fontSize: 13, lineHeight: 18, fontFamily: Fonts.regular },
+  base: { fontSize: 15, lineHeight: 22, fontFamily: Fonts.regular },
+  md:   { fontSize: 17, lineHeight: 24, fontFamily: Fonts.medium },
+  lg:   { fontSize: 20, lineHeight: 28, fontFamily: Fonts.semibold },
+  xl:   { fontSize: 24, lineHeight: 32, fontFamily: Fonts.bold },
+  xxl:  { fontSize: 30, lineHeight: 38, fontFamily: Fonts.extrabold },
+  xxxl: { fontSize: 36, lineHeight: 44, fontFamily: Fonts.extrabold },
 };
 
 // ─── LIGHT palette ────────────────────────────────────────────────────────────

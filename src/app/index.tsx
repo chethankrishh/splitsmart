@@ -20,7 +20,7 @@ import { useAuth } from "../context/AuthContext";
 import { formatCurrency } from "../utils/currency";
 import { today, startOfMonth, formatDate } from "../utils/date";
 import { computeBalances } from "../utils/splitAlgorithm";
-import { Radius, Spacing } from "../utils/theme";
+import { Fonts, Radius, Spacing } from "../utils/theme";
 import { PulseOrb, ScalePress } from "../components/common/AnimatedPrimitives";
 
 // Responsive card width is computed inside Dashboard via useWindowDimensions()
@@ -849,8 +849,8 @@ const s = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "flex-start",
   },
-  greetLine: { fontSize: 14, fontWeight: "600" },
-  greetSub: { fontSize: 12, marginTop: 2 },
+  greetLine: { fontSize: 14, fontFamily: Fonts.semibold },
+  greetSub: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2 },
   toggleBtn: {
     width: 36,
     height: 36,
@@ -860,11 +860,11 @@ const s = StyleSheet.create({
   },
   appName: {
     fontSize: 36,
-    fontWeight: "900",
+    fontFamily: Fonts.extrabold,
     marginTop: 14,
-    letterSpacing: -0.5,
+    letterSpacing: -0.7,
   },
-  heroDate: { fontSize: 12, marginTop: 4 },
+  heroDate: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 4 },
   pillRow: { flexDirection: "row", gap: 10, marginTop: 20 },
   pill: {
     flexDirection: "row",
@@ -877,8 +877,8 @@ const s = StyleSheet.create({
     paddingVertical: 11,
     flex: 1,
   },
-  pillVal: { fontSize: 16, fontWeight: "700", fontVariant: ["tabular-nums"] },
-  pillLbl: { fontSize: 11, fontWeight: "500", marginLeft: 2 },
+  pillVal: { fontSize: 16, fontFamily: Fonts.bold, fontVariant: ["tabular-nums"] },
+  pillLbl: { fontSize: 11, fontFamily: Fonts.medium, marginLeft: 2 },
 
   // Today
   todayCard: {
@@ -891,10 +891,10 @@ const s = StyleSheet.create({
   },
   todayHalf: { flex: 1, alignItems: "center" },
   todayDivider: { width: 1, height: 42 },
-  todayLbl: { fontSize: 10, fontWeight: "700", letterSpacing: 0.8 },
+  todayLbl: { fontSize: 10, fontFamily: Fonts.bold, letterSpacing: 0.8 },
   todayVal: {
     fontSize: 21,
-    fontWeight: "800",
+    fontFamily: Fonts.extrabold,
     marginTop: 4,
     fontVariant: ["tabular-nums"],
   },
@@ -903,7 +903,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 2,
   },
-  pctBadgeTxt: { fontSize: 11, fontWeight: "700" },
+  pctBadgeTxt: { fontSize: 11, fontFamily: Fonts.bold },
 
   // Stat cards — text always white on colored bg
   cardGrid: { flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm },
@@ -928,17 +928,17 @@ const s = StyleSheet.create({
     paddingVertical: 3,
     borderRadius: Radius.full,
   },
-  statSub: { color: "#ffffffEE", fontSize: 10, fontWeight: "600" },
+  statSub: { color: "#ffffffEE", fontSize: 10, fontFamily: Fonts.semibold },
   statVal: {
     color: "#ffffff",
     fontSize: 22,
-    fontWeight: "800",
+    fontFamily: Fonts.extrabold,
     fontVariant: ["tabular-nums"],
   },
   statLbl: {
     color: "#ffffffCC",
     fontSize: 12,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
     marginTop: 3,
   },
 
@@ -950,8 +950,8 @@ const s = StyleSheet.create({
     alignItems: "center",
     marginBottom: 12,
   },
-  budgetTitle: { fontSize: 15, fontWeight: "700" },
-  budgetLink: { fontSize: 13, fontWeight: "700" },
+  budgetTitle: { fontSize: 15, fontFamily: Fonts.bold },
+  budgetLink: { fontSize: 13, fontFamily: Fonts.bold },
   barTrack: { height: 10, borderRadius: 5, overflow: "hidden" },
   barFill: { height: "100%", borderRadius: 5 },
   budgetBottom: {
@@ -959,18 +959,18 @@ const s = StyleSheet.create({
     justifyContent: "space-between",
     marginTop: 10,
   },
-  budgetRemaining: { fontSize: 13, fontWeight: "500" },
-  budgetPct: { fontSize: 13, fontWeight: "700" },
+  budgetRemaining: { fontSize: 13, fontFamily: Fonts.medium },
+  budgetPct: { fontSize: 13, fontFamily: Fonts.bold },
 
   // Actions
-  sectionTitle: { fontSize: 16, fontWeight: "800", marginBottom: Spacing.sm, letterSpacing: -0.2 },
+  sectionTitle: { fontSize: 16, fontFamily: Fonts.extrabold, marginBottom: Spacing.sm, letterSpacing: -0.2 },
   sectionHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginBottom: Spacing.sm,
   },
-  seeAll: { fontSize: 13, fontWeight: "700" },
+  seeAll: { fontSize: 13, fontFamily: Fonts.bold },
   actionRow: { flexDirection: "row", gap: Spacing.sm },
   actionTile: {
     flex: 1,
@@ -990,7 +990,7 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  actionLbl: { fontSize: 11, fontWeight: "700", textAlign: "center" },
+  actionLbl: { fontSize: 11, fontFamily: Fonts.bold, textAlign: "center" },
 
   // Activity
   activityCard: { borderRadius: Radius.xl, borderWidth: 1, overflow: "hidden" },
@@ -1009,11 +1009,11 @@ const s = StyleSheet.create({
     marginRight: 12,
   },
   recentInfo: { flex: 1 },
-  recentTitle: { fontSize: 14, fontWeight: "700" },
-  recentSub: { fontSize: 12, marginTop: 2 },
+  recentTitle: { fontSize: 14, fontFamily: Fonts.bold },
+  recentSub: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2 },
   recentAmt: {
     fontSize: 15,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
     marginLeft: 8,
     fontVariant: ["tabular-nums"],
   },
@@ -1026,7 +1026,7 @@ const s = StyleSheet.create({
     paddingVertical: 12,
     borderTopWidth: 1,
   },
-  seeAllTxt: { fontSize: 13, fontWeight: "700" },
+  seeAllTxt: { fontSize: 13, fontFamily: Fonts.bold },
 
   // Empty
   emptyWrap: {
@@ -1043,8 +1043,8 @@ const s = StyleSheet.create({
     justifyContent: "center",
     marginBottom: Spacing.md,
   },
-  emptyTitle: { fontSize: 22, fontWeight: "800", textAlign: "center" },
-  emptySub: { textAlign: "center", fontSize: 14, lineHeight: 21, marginTop: 8 },
+  emptyTitle: { fontSize: 22, fontFamily: Fonts.extrabold, textAlign: "center" },
+  emptySub: { textAlign: "center", fontSize: 14, fontFamily: Fonts.regular, lineHeight: 21, marginTop: 8 },
   emptyBtns: { flexDirection: "row", gap: Spacing.sm, marginTop: Spacing.lg },
   emptyBtn: {
     flexDirection: "row",
@@ -1063,7 +1063,7 @@ const s = StyleSheet.create({
     paddingHorizontal: 20,
     borderWidth: 2,
   },
-  emptyBtnTxt: { color: "#fff", fontWeight: "700", fontSize: 14 },
+  emptyBtnTxt: { color: "#fff", fontFamily: Fonts.bold, fontSize: 14 },
 
   // Logout confirm modal
   modalOverlay: {
@@ -1090,11 +1090,12 @@ const s = StyleSheet.create({
   },
   modalTitle: {
     fontSize: 20,
-    fontWeight: "800",
+    fontFamily: Fonts.extrabold,
     marginBottom: 6,
   },
   modalSub: {
     fontSize: 13,
+    fontFamily: Fonts.regular,
     lineHeight: 19,
     textAlign: "center",
     marginBottom: Spacing.lg,
@@ -1112,6 +1113,6 @@ const s = StyleSheet.create({
   },
   modalBtnTxt: {
     fontSize: 14,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
   },
 });

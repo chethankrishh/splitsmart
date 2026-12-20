@@ -15,7 +15,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { useBudget } from "../../context/BudgetContext";
 import { useTheme } from "../../context/ThemeContext";
 import { formatCurrency } from "../../utils/currency";
-import { CategoryColors, Radius, Spacing } from "../../utils/theme";
+import { CategoryColors, Fonts, Radius, Spacing } from "../../utils/theme";
 import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { Category, PeriodType } from "../../types/budget";
 
@@ -238,7 +238,7 @@ export default function CategoriesScreen() {
                   <Text
                     style={{
                       color: period === p ? "#fff" : colors.textSub,
-                      fontWeight: "600",
+                      fontFamily: Fonts.semibold,
                     }}
                   >
                     {p.charAt(0).toUpperCase() + p.slice(1)}
@@ -297,7 +297,7 @@ export default function CategoriesScreen() {
                 ]}
                 onPress={() => setModal(false)}
               >
-                <Text style={{ color: colors.textSub, fontWeight: "700" }}>
+                <Text style={{ color: colors.textSub, fontFamily: Fonts.bold }}>
                   Cancel
                 </Text>
               </TouchableOpacity>
@@ -305,7 +305,7 @@ export default function CategoriesScreen() {
                 style={[styles.saveBtn, { backgroundColor: selColor }]}
                 onPress={save}
               >
-                <Text style={{ color: "#fff", fontWeight: "700" }}>Save</Text>
+                <Text style={{ color: "#fff", fontFamily: Fonts.bold }}>Save</Text>
               </TouchableOpacity>
             </View>
             <View style={{ height: 36 }} />
@@ -335,8 +335,8 @@ const styles = StyleSheet.create({
     right: -20,
   },
   backBtn: { marginBottom: 8 },
-  headerTitle: { color: "#fff", fontSize: 24, fontWeight: "800" },
-  headerSub: { color: "#ffffffaa", fontSize: 13, marginTop: 4 },
+  headerTitle: { color: "#fff", fontSize: 24, fontFamily: Fonts.extrabold },
+  headerSub: { color: "#ffffffaa", fontSize: 13, fontFamily: Fonts.regular, marginTop: 4 },
   catCard: {
     borderRadius: Radius.xl,
     borderWidth: 1,
@@ -352,9 +352,9 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  catName: { fontSize: 15, fontWeight: "700" },
-  catPeriod: { fontSize: 12, marginTop: 2 },
-  catLimit: { fontSize: 16, fontWeight: "800", marginRight: 8, fontVariant: ["tabular-nums"] },
+  catName: { fontSize: 15, fontFamily: Fonts.bold },
+  catPeriod: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2 },
+  catLimit: { fontSize: 16, fontFamily: Fonts.extrabold, marginRight: 8, fontVariant: ["tabular-nums"] },
   empty: { alignItems: "center", paddingTop: 80 },
   emptyIcon: {
     width: 72,
@@ -364,9 +364,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: Spacing.md,
   },
-  emptyTitle: { fontSize: 18, fontWeight: "700" },
+  emptyTitle: { fontSize: 18, fontFamily: Fonts.bold },
   emptySub: {
     textAlign: "center",
+    fontFamily: Fonts.regular,
     marginTop: 8,
     lineHeight: 20,
     paddingHorizontal: 24,
@@ -397,13 +398,14 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginBottom: Spacing.md,
   },
-  sheetTitle: { fontSize: 20, fontWeight: "800", marginBottom: Spacing.md },
-  lbl: { fontSize: 13, fontWeight: "600", marginBottom: 6 },
+  sheetTitle: { fontSize: 20, fontFamily: Fonts.extrabold, marginBottom: Spacing.md },
+  lbl: { fontSize: 13, fontFamily: Fonts.semibold, marginBottom: 6 },
   input: {
     borderRadius: Radius.md,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 15,
+    fontFamily: Fonts.regular,
     marginBottom: Spacing.md,
     borderWidth: 1,
   },

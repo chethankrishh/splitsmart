@@ -16,7 +16,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { useBudgetSummary } from "../../hooks/useBudgetSummary";
 import { formatCurrency } from "../../utils/currency";
 import { formatDate, today, startOfMonth } from "../../utils/date";
-import { Radius, Spacing } from "../../utils/theme";
+import { Fonts, Radius, Spacing } from "../../utils/theme";
 import {
   AnimatedProgressBar,
   FadeSlideIn,
@@ -184,8 +184,8 @@ function LegendRow({
 const lgStyles = StyleSheet.create({
   row: { flexDirection: "row", alignItems: "center", gap: 6, marginBottom: 6 },
   dot: { width: 9, height: 9, borderRadius: 5 },
-  name: { flex: 1, fontSize: 12, fontWeight: "500" },
-  pct: { fontSize: 12, fontWeight: "600" },
+  name: { flex: 1, fontSize: 12, fontFamily: Fonts.medium },
+  pct: { fontSize: 12, fontFamily: Fonts.semibold },
 });
 
 // ─── budget bar ───────────────────────────────────────────────────────────────
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     color: "#fff",
     fontSize: 26,
-    fontWeight: "800",
+    fontFamily: Fonts.extrabold,
     marginBottom: 16,
   },
   headerStats: { flexDirection: "row", alignItems: "center" },
@@ -527,10 +527,10 @@ const styles = StyleSheet.create({
   headerStatVal: {
     color: "#fff",
     fontSize: 17,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
     fontVariant: ["tabular-nums"],
   },
-  headerStatLabel: { color: "#ffffffaa", fontSize: 11, marginTop: 2 },
+  headerStatLabel: { color: "#ffffffaa", fontSize: 11, fontFamily: Fonts.regular, marginTop: 2 },
 
   actions: { flexDirection: "row", gap: Spacing.sm, marginBottom: Spacing.lg },
   actionBtn: {
@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
     paddingVertical: 13,
     borderRadius: Radius.lg,
   },
-  actionBtnText: { color: "#fff", fontWeight: "700", fontSize: 14 },
+  actionBtnText: { color: "#fff", fontFamily: Fonts.bold, fontSize: 14 },
 
   // Ring card
   ringCard: {
@@ -556,26 +556,26 @@ const styles = StyleSheet.create({
   },
   ringLeft: { alignItems: "center", justifyContent: "center" },
   ringRight: { flex: 1 },
-  ringTitle: { fontSize: 14, fontWeight: "700", marginBottom: 4 },
-  ringSpent: { fontSize: 22, fontWeight: "800", fontVariant: ["tabular-nums"] },
-  ringOf: { fontSize: 12, marginTop: 2, marginBottom: 8 },
+  ringTitle: { fontSize: 14, fontFamily: Fonts.bold, marginBottom: 4 },
+  ringSpent: { fontSize: 22, fontFamily: Fonts.extrabold, fontVariant: ["tabular-nums"] },
+  ringOf: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2, marginBottom: 8 },
   ringDivider: { height: 1, marginBottom: 8 },
-  ringPct: { fontSize: 24, fontWeight: "800", textAlign: "center", fontVariant: ["tabular-nums"] },
-  ringLabel: { fontSize: 11, textAlign: "center", marginTop: 2 },
+  ringPct: { fontSize: 24, fontFamily: Fonts.extrabold, textAlign: "center", fontVariant: ["tabular-nums"] },
+  ringLabel: { fontSize: 11, fontFamily: Fonts.regular, textAlign: "center", marginTop: 2 },
 
-  sectionTitle: { fontSize: 16, fontWeight: "800", marginBottom: Spacing.sm, letterSpacing: -0.2 },
+  sectionTitle: { fontSize: 16, fontFamily: Fonts.extrabold, marginBottom: Spacing.sm, letterSpacing: -0.2 },
   card: { borderRadius: Radius.xl, borderWidth: 1, padding: Spacing.md },
   divider: { height: 1, marginVertical: Spacing.sm },
   catRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   catDot: { width: 10, height: 10, borderRadius: 5 },
-  catName: { flex: 1, fontSize: 14, fontWeight: "600" },
-  catSpent: { fontSize: 14, fontWeight: "700", fontVariant: ["tabular-nums"] },
-  catLimit: { fontSize: 12, fontVariant: ["tabular-nums"] },
+  catName: { flex: 1, fontSize: 14, fontFamily: Fonts.semibold },
+  catSpent: { fontSize: 14, fontFamily: Fonts.bold, fontVariant: ["tabular-nums"] },
+  catLimit: { fontSize: 12, fontFamily: Fonts.regular, fontVariant: ["tabular-nums"] },
 
   txRow: { flexDirection: "row", alignItems: "flex-start", paddingVertical: 2 },
-  txDesc: { fontSize: 14, fontWeight: "600" },
-  txDate: { fontSize: 12, marginTop: 2 },
-  txAmt: { fontSize: 15, fontWeight: "700", fontVariant: ["tabular-nums"] },
+  txDesc: { fontSize: 14, fontFamily: Fonts.semibold },
+  txDate: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2 },
+  txAmt: { fontSize: 15, fontFamily: Fonts.bold, fontVariant: ["tabular-nums"] },
 
   empty: { alignItems: "center", paddingTop: 60 },
   emptyIcon: {
@@ -586,9 +586,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: Spacing.md,
   },
-  emptyTitle: { fontSize: 18, fontWeight: "700" },
+  emptyTitle: { fontSize: 18, fontFamily: Fonts.bold },
   emptySub: {
     textAlign: "center",
+    fontFamily: Fonts.regular,
     marginTop: 8,
     lineHeight: 20,
     paddingHorizontal: 24,
@@ -602,5 +603,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     marginTop: Spacing.lg,
   },
-  emptyBtnText: { color: "#fff", fontWeight: "700", fontSize: 15 },
+  emptyBtnText: { color: "#fff", fontFamily: Fonts.bold, fontSize: 15 },
 });

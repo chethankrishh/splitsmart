@@ -19,7 +19,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { formatCurrency } from "../../utils/currency";
 import { formatDate } from "../../utils/date";
 import { computeBalances, simplifyDebts } from "../../utils/splitAlgorithm";
-import { Radius, Spacing, Typography } from "../../utils/theme";
+import { Fonts, Radius, Spacing, Typography } from "../../utils/theme";
 import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { Expense } from "../../types/splitter";
 
@@ -749,10 +749,11 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       right: -20,
     },
     backBtn: { marginBottom: 8 },
-    headerTitle: { color: "#fff", fontSize: 24, fontWeight: "800" },
+    headerTitle: { color: "#fff", fontSize: 24, fontFamily: Fonts.extrabold },
     headerSub: {
       color: "#ffffffaa",
       fontSize: 13,
+      fontFamily: Fonts.regular,
       marginTop: 2,
       marginBottom: 16,
     },
@@ -765,7 +766,7 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       backgroundColor: "#ffffff22",
     },
     tabPillActive: { backgroundColor: "#fff" },
-    tabPillText: { color: "#ffffffaa", fontWeight: "600", fontSize: 13 },
+    tabPillText: { color: "#ffffffaa", fontFamily: Fonts.semibold, fontSize: 13 },
     tabPillTextActive: { color: c.primary },
 
     scroll: { paddingHorizontal: Spacing.md, paddingTop: Spacing.md },
@@ -782,7 +783,7 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       paddingHorizontal: 12,
       paddingVertical: 5,
     },
-    chipText: { color: c.primary, fontSize: 12, fontWeight: "600" },
+    chipText: { color: c.primary, fontSize: 12, fontFamily: Fonts.semibold },
 
     searchWrap: {
       flexDirection: "row",
@@ -797,13 +798,14 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
     searchInput: {
       flex: 1,
       fontSize: 14,
+      fontFamily: Fonts.regular,
       paddingVertical: 0,
     },
 
     list: { gap: Spacing.sm },
     sectionLabel: {
       fontSize: 13,
-      fontWeight: "700",
+      fontFamily: Fonts.bold,
       color: c.textSub,
       marginBottom: 4,
       textTransform: "uppercase",
@@ -834,8 +836,8 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       justifyContent: "center",
       marginTop: 2,
     },
-    expDesc: { fontSize: 15, fontWeight: "700", color: c.text },
-    expMeta: { fontSize: 12, color: c.textMuted, marginTop: 2 },
+    expDesc: { fontSize: 15, fontFamily: Fonts.bold, color: c.text },
+    expMeta: { fontSize: 12, fontFamily: Fonts.regular, color: c.textMuted, marginTop: 2 },
     sharesRow: { flexDirection: "row", flexWrap: "wrap", gap: 4, marginTop: 6 },
     shareChip: {
       backgroundColor: c.bg,
@@ -848,17 +850,17 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       borderWidth: 1,
       borderColor: c.border,
     },
-    shareChipName: { fontSize: 11, color: c.textSub, fontWeight: "600" },
-    shareChipAmt: { fontSize: 11, color: c.primary, fontWeight: "700" },
+    shareChipName: { fontSize: 11, color: c.textSub, fontFamily: Fonts.semibold },
+    shareChipAmt: { fontSize: 11, color: c.primary, fontFamily: Fonts.bold },
     customBadge: {
       flexDirection: "row",
       alignItems: "center",
       gap: 3,
       marginTop: 5,
     },
-    customBadgeText: { fontSize: 11, color: c.accentPurple, fontWeight: "600" },
+    customBadgeText: { fontSize: 11, color: c.accentPurple, fontFamily: Fonts.semibold },
     expRight: { alignItems: "flex-end", gap: 6, paddingTop: 2 },
-    expAmount: { fontSize: 17, fontWeight: "800", color: c.text, fontVariant: ["tabular-nums"] },
+    expAmount: { fontSize: 17, fontFamily: Fonts.extrabold, color: c.text, fontVariant: ["tabular-nums"] },
 
     balanceRow: {
       backgroundColor: c.surface,
@@ -878,10 +880,10 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       alignItems: "center",
       justifyContent: "center",
     },
-    balanceAvatarText: { color: "#fff", fontWeight: "800", fontSize: 16 },
-    balanceName: { fontSize: 15, fontWeight: "600", color: c.text },
-    balanceMeta: { fontSize: 11, marginTop: 2 },
-    balanceNet: { fontSize: 16, fontWeight: "800" },
+    balanceAvatarText: { color: "#fff", fontFamily: Fonts.extrabold, fontSize: 16 },
+    balanceName: { fontSize: 15, fontFamily: Fonts.semibold, color: c.text },
+    balanceMeta: { fontSize: 11, fontFamily: Fonts.regular, marginTop: 2 },
+    balanceNet: { fontSize: 16, fontFamily: Fonts.extrabold, fontVariant: ["tabular-nums"] },
 
     settlementRow: {
       backgroundColor: c.surface,
@@ -891,16 +893,16 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       gap: 10,
       padding: 12,
     },
-    settlementText: { flex: 1, fontSize: 14, color: c.textSub },
-    settlementName: { fontWeight: "700", color: c.text },
-    settlementAmount: { fontSize: 15, fontWeight: "800", color: c.primary },
+    settlementText: { flex: 1, fontSize: 14, fontFamily: Fonts.regular, color: c.textSub },
+    settlementName: { fontFamily: Fonts.bold, color: c.text },
+    settlementAmount: { fontSize: 15, fontFamily: Fonts.extrabold, color: c.primary, fontVariant: ["tabular-nums"] },
 
     settled: { alignItems: "center", paddingVertical: Spacing.xl, gap: 8 },
-    settledText: { fontSize: 16, fontWeight: "700", color: c.text },
+    settledText: { fontSize: 16, fontFamily: Fonts.bold, color: c.text },
 
     empty: { alignItems: "center", paddingTop: 60, gap: 8 },
-    emptyTitle: { fontSize: 17, fontWeight: "700", color: c.text },
-    emptySub: { color: c.textMuted, fontSize: 13 },
+    emptyTitle: { fontSize: 17, fontFamily: Fonts.bold, color: c.text },
+    emptySub: { color: c.textMuted, fontSize: 13, fontFamily: Fonts.regular },
 
     fabWrap: {
       position: "absolute",
@@ -939,13 +941,13 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
     },
     sheetTitle: {
       fontSize: 20,
-      fontWeight: "800",
+      fontFamily: Fonts.extrabold,
       color: c.text,
       marginBottom: Spacing.md,
     },
     label: {
       fontSize: 13,
-      fontWeight: "600",
+      fontFamily: Fonts.semibold,
       color: c.textSub,
       marginBottom: 6,
     },
@@ -955,6 +957,7 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       paddingHorizontal: 14,
       paddingVertical: 12,
       fontSize: 15,
+      fontFamily: Fonts.regular,
       color: c.text,
       marginBottom: Spacing.md,
       borderWidth: 1,
@@ -969,7 +972,7 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       borderColor: c.border,
     },
     memberChipActive: { backgroundColor: c.primary, borderColor: c.primary },
-    memberChipText: { color: c.textSub, fontWeight: "600" },
+    memberChipText: { color: c.textSub, fontFamily: Fonts.semibold },
     memberChipTextActive: { color: "#fff" },
 
     splitToggle: {
@@ -991,7 +994,7 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       borderRadius: Radius.full,
     },
     splitToggleBtnActive: { backgroundColor: c.primary },
-    splitToggleText: { fontSize: 14, fontWeight: "700", color: c.textSub },
+    splitToggleText: { fontSize: 14, fontFamily: Fonts.bold, color: c.textSub },
     splitToggleTextActive: { color: "#fff" },
 
     equalPreview: {
@@ -1007,11 +1010,11 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       flex: 1,
       fontSize: 13,
       color: c.primary,
-      fontWeight: "500",
+      fontFamily: Fonts.medium,
     },
 
     customSection: { marginBottom: Spacing.sm },
-    customHint: { fontSize: 12, color: c.textMuted, marginBottom: Spacing.sm },
+    customHint: { fontSize: 12, fontFamily: Fonts.regular, color: c.textMuted, marginBottom: Spacing.sm },
     customRow: {
       flexDirection: "row",
       alignItems: "center",
@@ -1026,11 +1029,11 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       alignItems: "center",
       justifyContent: "center",
     },
-    customAvatarText: { color: "#fff", fontWeight: "800", fontSize: 14 },
+    customAvatarText: { color: "#fff", fontFamily: Fonts.extrabold, fontSize: 14 },
     customMemberName: {
       flex: 1,
       fontSize: 14,
-      fontWeight: "600",
+      fontFamily: Fonts.semibold,
       color: c.text,
     },
     customInputWrap: {
@@ -1044,10 +1047,10 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       paddingVertical: 8,
       minWidth: 100,
     },
-    customRupee: { fontSize: 15, color: c.textSub, marginRight: 4 },
+    customRupee: { fontSize: 15, fontFamily: Fonts.regular, color: c.textSub, marginRight: 4 },
     customInput: {
       fontSize: 15,
-      fontWeight: "700",
+      fontFamily: Fonts.bold,
       color: c.text,
       minWidth: 70,
     },
@@ -1064,14 +1067,14 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       alignItems: "center",
       paddingVertical: 2,
     },
-    totalIndicatorLabel: { fontSize: 12, color: c.textSub },
-    totalIndicatorValue: { fontSize: 13, fontWeight: "700", color: c.text },
+    totalIndicatorLabel: { fontSize: 12, fontFamily: Fonts.regular, color: c.textSub },
+    totalIndicatorValue: { fontSize: 13, fontFamily: Fonts.bold, color: c.text },
     totalIndicatorDivider: {
       height: 1,
       backgroundColor: c.border,
       marginVertical: 4,
     },
-    totalIndicatorDiff: { fontSize: 14, fontWeight: "800" },
+    totalIndicatorDiff: { fontSize: 14, fontFamily: Fonts.extrabold },
 
     actions: { flexDirection: "row", gap: Spacing.sm },
     cancelBtn: {
@@ -1083,7 +1086,7 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       borderWidth: 1,
       borderColor: c.border,
     },
-    cancelText: { color: c.textSub, fontWeight: "700" },
+    cancelText: { color: c.textSub, fontFamily: Fonts.bold },
     addBtn: {
       flex: 1,
       paddingVertical: 14,
@@ -1091,6 +1094,6 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
       backgroundColor: c.primary,
       alignItems: "center",
     },
-    addText: { color: "#fff", fontWeight: "700" },
+    addText: { color: "#fff", fontFamily: Fonts.bold },
   });
 }

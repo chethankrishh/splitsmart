@@ -1,6 +1,6 @@
 import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import { Radius } from '../../utils/theme';
+import { Fonts, Radius } from '../../utils/theme';
 
 interface Props {
   label: string;
@@ -50,5 +50,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   disabled: { opacity: 0.45 },
-  label: { fontSize: 15, fontWeight: '700', letterSpacing: 0.1 },
+  label: { fontSize: 15, fontFamily: Fonts.bold, letterSpacing: 0.1 },
 });

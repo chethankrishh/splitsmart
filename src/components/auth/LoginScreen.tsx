@@ -14,7 +14,7 @@ import { useState } from "react";
 import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
-import { Radius, Spacing } from "../../utils/theme";
+import { Fonts, Radius, Spacing } from "../../utils/theme";
 import {
   FadeSlideIn,
   PulseOrb,
@@ -382,11 +382,12 @@ const styles = StyleSheet.create({
   },
   appName: {
     fontSize: 34,
-    fontWeight: "900",
-    letterSpacing: -0.5,
+    fontFamily: Fonts.extrabold,
+    letterSpacing: -0.7,
   },
   tagline: {
     fontSize: 14,
+    fontFamily: Fonts.regular,
     lineHeight: 20,
     marginTop: 6,
     maxWidth: 300,
@@ -415,14 +416,16 @@ const styles = StyleSheet.create({
   },
   modeText: {
     fontSize: 13,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
   },
   formTitle: {
     fontSize: 22,
-    fontWeight: "800",
+    fontFamily: Fonts.extrabold,
+    letterSpacing: -0.3,
   },
   formSub: {
     fontSize: 13,
+    fontFamily: Fonts.regular,
     marginTop: 4,
     marginBottom: Spacing.md,
   },
@@ -440,12 +443,12 @@ const styles = StyleSheet.create({
   errorText: {
     flex: 1,
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
   },
 
   label: {
     fontSize: 13,
-    fontWeight: "600",
+    fontFamily: Fonts.semibold,
     marginBottom: 6,
   },
   inputWrap: {
@@ -461,6 +464,7 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 15,
+    fontFamily: Fonts.regular,
     paddingVertical: 0,
   },
 
@@ -476,11 +480,12 @@ const styles = StyleSheet.create({
   submitText: {
     color: "#fff",
     fontSize: 16,
-    fontWeight: "700",
+    fontFamily: Fonts.bold,
   },
 
   hint: {
     fontSize: 12,
+    fontFamily: Fonts.regular,
     textAlign: "center",
     lineHeight: 18,
     marginTop: Spacing.md,

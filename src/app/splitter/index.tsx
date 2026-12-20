@@ -17,7 +17,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { formatCurrency } from "../../utils/currency";
 import { formatDate } from "../../utils/date";
 import { computeBalances } from "../../utils/splitAlgorithm";
-import { Radius, Spacing, Typography } from "../../utils/theme";
+import { Fonts, Radius, Spacing, Typography } from "../../utils/theme";
 import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { Group } from "../../types/splitter";
 
@@ -273,7 +273,7 @@ export default function SplitterScreen() {
 
             <Text style={[styles.inputLabel, { color: colors.textSub }]}>
               Members{" "}
-              <Text style={{ fontWeight: "400", color: colors.textMuted }}>
+              <Text style={{ fontFamily: Fonts.regular, color: colors.textMuted }}>
                 (comma-separated)
               </Text>
             </Text>
@@ -336,7 +336,7 @@ const styles = StyleSheet.create({
     top: -50,
     right: -40,
   },
-  headerTitle: { color: "#fff", ...Typography.xl, fontWeight: "800" },
+  headerTitle: { color: "#fff", ...Typography.xl, fontFamily: Fonts.extrabold },
   headerMeta: { flexDirection: "row", gap: 8, marginTop: 10 },
   headerPill: {
     flexDirection: "row",
@@ -347,7 +347,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: Radius.full,
   },
-  headerPillText: { color: "#ffffffCC", fontSize: 12, fontWeight: "600" },
+  headerPillText: { color: "#ffffffCC", fontSize: 12, fontFamily: Fonts.semibold },
 
   groupCard: {
     borderRadius: Radius.xl,
@@ -364,10 +364,10 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginRight: 12,
   },
-  groupAvatarText: { color: "#fff", fontSize: 20, fontWeight: "800" },
+  groupAvatarText: { color: "#fff", fontSize: 20, fontFamily: Fonts.extrabold },
   groupInfo: { flex: 1 },
-  groupName: { ...Typography.base, fontWeight: "700" },
-  groupMeta: { fontSize: 12, marginTop: 2 },
+  groupName: { ...Typography.base, fontFamily: Fonts.bold },
+  groupMeta: { fontSize: 12, fontFamily: Fonts.regular, marginTop: 2 },
   expBadge: {
     flexDirection: "row",
     alignItems: "center",
@@ -378,10 +378,10 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     marginTop: 5,
   },
-  expBadgeText: { fontSize: 10, fontWeight: "600" },
+  expBadgeText: { fontSize: 10, fontFamily: Fonts.semibold },
   groupRight: { alignItems: "flex-end", marginRight: 12 },
-  groupAmount: { ...Typography.base, fontWeight: "800", fontVariant: ["tabular-nums"] },
-  groupAmountLabel: { fontSize: 11 },
+  groupAmount: { ...Typography.base, fontFamily: Fonts.extrabold, fontVariant: ["tabular-nums"] },
+  groupAmountLabel: { fontSize: 11, fontFamily: Fonts.regular },
   deleteBtn: { padding: 4 },
 
   empty: { alignItems: "center", paddingTop: 80 },
@@ -393,8 +393,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: Spacing.md,
   },
-  emptyTitle: { ...Typography.md, fontWeight: "700" },
+  emptyTitle: { ...Typography.md, fontFamily: Fonts.bold },
   emptySub: {
+    fontFamily: Fonts.regular,
     textAlign: "center",
     marginTop: 8,
     lineHeight: 20,
@@ -428,8 +429,8 @@ const styles = StyleSheet.create({
     alignSelf: "center",
     marginBottom: Spacing.md,
   },
-  sheetTitle: { ...Typography.lg, fontWeight: "800", marginBottom: Spacing.md },
-  inputLabel: { fontSize: 13, fontWeight: "600", marginBottom: 6 },
+  sheetTitle: { ...Typography.lg, fontFamily: Fonts.extrabold, marginBottom: Spacing.md },
+  inputLabel: { fontSize: 13, fontFamily: Fonts.semibold, marginBottom: 6 },
   input: {
     borderRadius: Radius.md,
     paddingHorizontal: 14,
@@ -446,12 +447,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderWidth: 1,
   },
-  cancelText: { fontWeight: "700" },
+  cancelText: { fontFamily: Fonts.bold },
   createBtn: {
     flex: 1,
     paddingVertical: 14,
     borderRadius: Radius.full,
     alignItems: "center",
   },
-  createText: { color: "#fff", fontWeight: "700" },
+  createText: { color: "#fff", fontFamily: Fonts.bold },
 });
