@@ -1,5 +1,8 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useContext, ReactNode } from 'react';
 import type { Group, Expense } from '../types/splitter';
+import { usePersistedReducer } from '../hooks/usePersistedReducer';
+
+const STORAGE_KEY = '@splitsmart_splitter_data';
 
 interface SplitterState {
   groups: Group[];
@@ -12,10 +15,23 @@ type Action =
   | { type: 'ADD_EXPENSE'; payload: Expense }
   | { type: 'DELETE_EXPENSE'; payload: string };
 
+type ReducerAction = Action | { type: '__HYDRATE__'; payload: SplitterState };
+
 const initialState: SplitterState = { groups: [], expenses: [] };
 
-function splitterReducer(state: SplitterState, action: Action): SplitterState {
+function parseSplitterState(raw: unknown): SplitterState | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const data = raw as Partial<SplitterState>;
+  return {
+    groups: Array.isArray(data.groups) ? data.groups : [],
+    expenses: Array.isArray(data.expenses) ? data.expenses : [],
+  };
+}
+
+function splitterReducer(state: SplitterState, action: ReducerAction): SplitterState {
   switch (action.type) {
+    case '__HYDRATE__':
+      return action.payload;
     case 'ADD_GROUP':
       return { ...state, groups: [...state.groups, action.payload] };
     case 'DELETE_GROUP':
@@ -35,14 +51,20 @@ function splitterReducer(state: SplitterState, action: Action): SplitterState {
 
 interface SplitterContextValue extends SplitterState {
   dispatch: React.Dispatch<Action>;
+  isHydrated: boolean;
 }
 
 const SplitterContext = createContext<SplitterContextValue | undefined>(undefined);
 
 export function SplitterProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(splitterReducer, initialState);
+  const [state, dispatch, isHydrated] = usePersistedReducer<SplitterState, Action>(
+    STORAGE_KEY,
+    splitterReducer,
+    initialState,
+    parseSplitterState,
+  );
   return (
-    <SplitterContext.Provider value={{ ...state, dispatch }}>
+    <SplitterContext.Provider value={{ ...state, dispatch, isHydrated }}>
       {children}
     </SplitterContext.Provider>
   );

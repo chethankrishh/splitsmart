@@ -9,6 +9,7 @@ import {
   Animated,
   Easing,
   Modal,
+  Platform,
 } from "react-native";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
@@ -22,6 +23,7 @@ import { today, startOfMonth, formatDate } from "../utils/date";
 import { computeBalances } from "../utils/splitAlgorithm";
 import { Fonts, Radius, Spacing } from "../utils/theme";
 import { PulseOrb, ScalePress } from "../components/common/AnimatedPrimitives";
+import { openAppDownload } from "../components/common/WebInstallBanner";
 
 // Responsive card width is computed inside Dashboard via useWindowDimensions()
 
@@ -395,7 +397,24 @@ export default function Dashboard() {
                   {greetSub}
                 </Text>
               </View>
-              <View style={{ flexDirection: "row", gap: 8 }}>
+              <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                {Platform.OS === "web" && (
+                  <ScalePress
+                    style={[s.appPillBtn, { backgroundColor: "#00000028" }]}
+                    onPress={openAppDownload}
+                    scaleTo={0.92}
+                    accessibilityLabel="Download Android App"
+                  >
+                    <Ionicons
+                      name="download-outline"
+                      size={15}
+                      color={C.heroText}
+                    />
+                    <Text style={[s.appPillTxt, { color: C.heroText }]}>
+                      Get App
+                    </Text>
+                  </ScalePress>
+                )}
                 <ScalePress
                   style={[s.toggleBtn, { backgroundColor: "#00000022" }]}
                   onPress={toggle}
@@ -434,26 +453,50 @@ export default function Dashboard() {
           <FadeIn delay={160}>
             <View style={s.pillRow}>
               <View style={[s.pill, { backgroundColor: C.heroPillBg }]}>
-                <Ionicons name="people" size={13} color={C.heroPillIcon1} />
-                <Text style={[s.pillVal, { color: C.heroText }]}>
-                  {groups.length}
-                </Text>
-                <Text style={[s.pillLbl, { color: C.heroTextSub }]}>
-                  Groups
-                </Text>
+                <View style={s.pillIconWrap}>
+                  <Ionicons name="people" size={15} color={C.heroPillIcon1} />
+                </View>
+                <View style={s.pillTextWrap}>
+                  <Text
+                    style={[s.pillVal, { color: C.heroText }]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {groups.length}
+                  </Text>
+                  <Text
+                    style={[s.pillLbl, { color: C.heroTextSub }]}
+                    numberOfLines={1}
+                  >
+                    Groups
+                  </Text>
+                </View>
               </View>
               <View style={[s.pill, { backgroundColor: C.heroPillBg }]}>
-                <Ionicons
-                  name="cash-outline"
-                  size={13}
-                  color={C.heroPillIcon2}
-                />
-                <Text style={[s.pillVal, { color: C.heroPillVal2 }]}>
-                  {formatCurrency(totalOwed)}
-                </Text>
-                <Text style={[s.pillLbl, { color: C.heroTextSub }]}>
-                  Outstanding
-                </Text>
+                <View style={s.pillIconWrap}>
+                  <Ionicons
+                    name="cash-outline"
+                    size={15}
+                    color={C.heroPillIcon2}
+                  />
+                </View>
+                <View style={s.pillTextWrap}>
+                  <Text
+                    style={[s.pillVal, { color: C.heroPillVal2 }]}
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    minimumFontScale={0.75}
+                  >
+                    {formatCurrency(totalOwed)}
+                  </Text>
+                  <Text
+                    style={[s.pillLbl, { color: C.heroTextSub }]}
+                    numberOfLines={1}
+                  >
+                    Outstanding
+                  </Text>
+                </View>
               </View>
             </View>
           </FadeIn>
@@ -858,6 +901,18 @@ const s = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  appPillBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: 18,
+  },
+  appPillTxt: {
+    fontSize: 12,
+    fontFamily: Fonts.bold,
+  },
   appName: {
     fontSize: 36,
     fontFamily: Fonts.extrabold,
@@ -869,16 +924,30 @@ const s = StyleSheet.create({
   pill: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
+    gap: 10,
     borderRadius: Radius.lg,
     borderWidth: 1,
     borderColor: "#ffffff24",
-    paddingHorizontal: 14,
-    paddingVertical: 11,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     flex: 1,
+    minWidth: 0,
+    overflow: "hidden",
+  },
+  pillIconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 10,
+    backgroundColor: "#ffffff18",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  pillTextWrap: {
+    flex: 1,
+    minWidth: 0,
   },
   pillVal: { fontSize: 16, fontFamily: Fonts.bold, fontVariant: ["tabular-nums"] },
-  pillLbl: { fontSize: 11, fontFamily: Fonts.medium, marginLeft: 2 },
+  pillLbl: { fontSize: 11, fontFamily: Fonts.medium, marginTop: 1 },
 
   // Today
   todayCard: {

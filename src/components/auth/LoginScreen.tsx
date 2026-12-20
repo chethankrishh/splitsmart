@@ -20,6 +20,7 @@ import {
   PulseOrb,
   ScalePress,
 } from "../common/AnimatedPrimitives";
+import { openAppDownload } from "../common/WebInstallBanner";
 
 type AuthMode = "signin" | "signup";
 
@@ -82,18 +83,39 @@ export default function LoginScreen() {
                 <View style={styles.brandBadge}>
                   <Ionicons name="wallet" size={24} color="#fff" />
                 </View>
-                <ScalePress
-                  style={styles.themeBtn}
-                  onPress={toggle}
-                  scaleTo={0.9}
-                  accessibilityLabel="Toggle theme"
-                >
-                  <Ionicons
-                    name={isDark ? "sunny" : "moon"}
-                    size={17}
-                    color={colors.heroText}
-                  />
-                </ScalePress>
+                <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+                  {Platform.OS === "web" && (
+                    <ScalePress
+                      style={styles.appPillBtn}
+                      onPress={openAppDownload}
+                      scaleTo={0.92}
+                      accessibilityLabel="Download Android App"
+                    >
+                      <Ionicons
+                        name="download-outline"
+                        size={15}
+                        color={colors.heroText}
+                      />
+                      <Text
+                        style={[styles.appPillTxt, { color: colors.heroText }]}
+                      >
+                        Get App
+                      </Text>
+                    </ScalePress>
+                  )}
+                  <ScalePress
+                    style={styles.themeBtn}
+                    onPress={toggle}
+                    scaleTo={0.9}
+                    accessibilityLabel="Toggle theme"
+                  >
+                    <Ionicons
+                      name={isDark ? "sunny" : "moon"}
+                      size={17}
+                      color={colors.heroText}
+                    />
+                  </ScalePress>
+                </View>
               </View>
             </FadeSlideIn>
 
@@ -379,6 +401,19 @@ const styles = StyleSheet.create({
     backgroundColor: "#00000022",
     alignItems: "center",
     justifyContent: "center",
+  },
+  appPillBtn: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    height: 36,
+    paddingHorizontal: 12,
+    borderRadius: 18,
+    backgroundColor: "#00000028",
+  },
+  appPillTxt: {
+    fontSize: 12,
+    fontFamily: Fonts.bold,
   },
   appName: {
     fontSize: 34,

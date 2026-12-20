@@ -16,6 +16,7 @@ import { BudgetProvider } from "../context/BudgetContext";
 import { ThemeProvider, useTheme } from "../context/ThemeContext";
 import { AuthProvider, useAuth } from "../context/AuthContext";
 import LoginScreen from "../components/auth/LoginScreen";
+import { WebInstallBanner } from "../components/common/WebInstallBanner";
 import { Fonts, Radius } from "../utils/theme";
 
 SplashScreen.preventAutoHideAsync();
@@ -158,6 +159,7 @@ export default function RootLayout() {
         <SplitterProvider>
           <BudgetProvider>
             <AppTabs />
+            <WebInstallBanner />
           </BudgetProvider>
         </SplitterProvider>
       </AuthProvider>

@@ -57,11 +57,15 @@ export default function AddExpenseScreen() {
       <StatusBar barStyle="light-content" />
       <View style={[styles.header, { backgroundColor: colors.secondary }]}>
         <View style={styles.headerDecor} />
-        <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={22} color="#fff" />
-        </TouchableOpacity>
-        <Text style={styles.headerTitle}>Log Expense</Text>
-        <Text style={styles.headerSub}>What did you spend on today?</Text>
+        <View style={styles.headerTopRow}>
+          <TouchableOpacity style={styles.backBtn} onPress={() => router.back()}>
+            <Ionicons name="arrow-back" size={20} color="#fff" />
+          </TouchableOpacity>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.headerTitle}>Log Expense</Text>
+            <Text style={styles.headerSub}>What did you spend on today?</Text>
+          </View>
+        </View>
       </View>
 
       <ScrollView
@@ -241,9 +245,21 @@ const styles = StyleSheet.create({
     top: -40,
     right: -20,
   },
-  backBtn: { marginBottom: 8 },
-  headerTitle: { color: "#fff", fontSize: 24, fontFamily: Fonts.extrabold },
-  headerSub: { color: "#ffffffaa", fontSize: 13, fontFamily: Fonts.regular, marginTop: 4 },
+  headerTopRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+  },
+  backBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: "#ffffff22",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerTitle: { color: "#fff", fontSize: 22, fontFamily: Fonts.extrabold },
+  headerSub: { color: "#ffffffbb", fontSize: 13, fontFamily: Fonts.regular, marginTop: 2 },
   amountCard: {
     borderRadius: Radius.xl,
     borderWidth: 1,

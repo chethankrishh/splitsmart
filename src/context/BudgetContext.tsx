@@ -1,5 +1,8 @@
-import React, { createContext, useContext, useReducer, ReactNode } from 'react';
+import React, { createContext, useContext, ReactNode } from 'react';
 import type { Category, BudgetExpense } from '../types/budget';
+import { usePersistedReducer } from '../hooks/usePersistedReducer';
+
+const STORAGE_KEY = '@splitsmart_budget_data';
 
 interface BudgetState {
   categories: Category[];
@@ -13,10 +16,23 @@ type Action =
   | { type: 'ADD_EXPENSE'; payload: BudgetExpense }
   | { type: 'DELETE_EXPENSE'; payload: string };
 
+type ReducerAction = Action | { type: '__HYDRATE__'; payload: BudgetState };
+
 const initialState: BudgetState = { categories: [], expenses: [] };
 
-function budgetReducer(state: BudgetState, action: Action): BudgetState {
+function parseBudgetState(raw: unknown): BudgetState | null {
+  if (!raw || typeof raw !== 'object') return null;
+  const data = raw as Partial<BudgetState>;
+  return {
+    categories: Array.isArray(data.categories) ? data.categories : [],
+    expenses: Array.isArray(data.expenses) ? data.expenses : [],
+  };
+}
+
+function budgetReducer(state: BudgetState, action: ReducerAction): BudgetState {
   switch (action.type) {
+    case '__HYDRATE__':
+      return action.payload;
     case 'ADD_CATEGORY':
       return { ...state, categories: [...state.categories, action.payload] };
     case 'UPDATE_CATEGORY':
@@ -43,14 +59,20 @@ function budgetReducer(state: BudgetState, action: Action): BudgetState {
 
 interface BudgetContextValue extends BudgetState {
   dispatch: React.Dispatch<Action>;
+  isHydrated: boolean;
 }
 
 const BudgetContext = createContext<BudgetContextValue | undefined>(undefined);
 
 export function BudgetProvider({ children }: { children: ReactNode }) {
-  const [state, dispatch] = useReducer(budgetReducer, initialState);
+  const [state, dispatch, isHydrated] = usePersistedReducer<BudgetState, Action>(
+    STORAGE_KEY,
+    budgetReducer,
+    initialState,
+    parseBudgetState,
+  );
   return (
-    <BudgetContext.Provider value={{ ...state, dispatch }}>
+    <BudgetContext.Provider value={{ ...state, dispatch, isHydrated }}>
       {children}
     </BudgetContext.Provider>
   );
