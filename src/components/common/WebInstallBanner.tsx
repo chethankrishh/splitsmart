@@ -18,7 +18,7 @@ import { ScalePress } from "./AnimatedPrimitives";
 // or set EXPO_PUBLIC_APP_DOWNLOAD_URL in Netlify environment variables.
 export const APP_DOWNLOAD_URL =
   process.env.EXPO_PUBLIC_APP_DOWNLOAD_URL ||
-  "https://expo.dev/artifacts/eas/YOUR_BUILD_ID.apk";
+  "https://expo.dev/accounts/chethan_krish/projects/splitsmart/builds/993b2910-d6d3-4dce-a893-dd9d993eecc9";
 
 const DISMISS_KEY = "@splitsmart_web_install_dismissed";
 
@@ -30,55 +30,6 @@ export async function openAppDownload() {
   }
 }
 
-export function WebAppDownloadCard() {
-  const { colors, shadow } = useTheme();
-
-  if (Platform.OS !== "web") return null;
-
-  return (
-    <View
-      style={[
-        cardStyles.wrap,
-        {
-          backgroundColor: colors.surface,
-          borderColor: colors.border,
-        },
-        shadow.sm,
-      ]}
-    >
-      <View
-        style={[
-          cardStyles.iconWrap,
-          { backgroundColor: colors.primaryMuted },
-        ]}
-      >
-        <Ionicons
-          name="phone-portrait-outline"
-          size={22}
-          color={colors.primary}
-        />
-      </View>
-
-      <View style={cardStyles.info}>
-        <Text style={[cardStyles.title, { color: colors.text }]}>
-          Install SplitSmart App
-        </Text>
-        <Text style={[cardStyles.sub, { color: colors.textSub }]}>
-          Better performance & offline access on Android
-        </Text>
-      </View>
-
-      <ScalePress
-        style={[cardStyles.btn, { backgroundColor: colors.primary }]}
-        onPress={openAppDownload}
-        scaleTo={0.95}
-      >
-        <Ionicons name="download-outline" size={16} color="#fff" />
-        <Text style={cardStyles.btnText}>Get APK</Text>
-      </ScalePress>
-    </View>
-  );
-}
 
 export function WebInstallBanner() {
   const { colors, shadow } = useTheme();
@@ -293,50 +244,5 @@ const styles = StyleSheet.create({
   webTxt: {
     fontSize: 14,
     fontFamily: Fonts.semibold,
-  },
-});
-
-const cardStyles = StyleSheet.create({
-  wrap: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 12,
-    borderRadius: Radius.xl,
-    borderWidth: 1,
-    padding: Spacing.md,
-    marginHorizontal: Spacing.md,
-    marginTop: Spacing.lg,
-  },
-  iconWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: 14,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  info: {
-    flex: 1,
-  },
-  title: {
-    fontSize: 14,
-    fontFamily: Fonts.bold,
-  },
-  sub: {
-    fontSize: 12,
-    fontFamily: Fonts.regular,
-    marginTop: 2,
-  },
-  btn: {
-    flexDirection: "row",
-    alignItems: "center",
-    gap: 5,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-    borderRadius: Radius.full,
-  },
-  btnText: {
-    color: "#fff",
-    fontSize: 12,
-    fontFamily: Fonts.bold,
   },
 });
