@@ -20,6 +20,7 @@ import { formatCurrency } from "../../utils/currency";
 import { formatDate } from "../../utils/date";
 import { computeBalances, simplifyDebts } from "../../utils/splitAlgorithm";
 import { Radius, Spacing, Typography } from "../../utils/theme";
+import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { Expense } from "../../types/splitter";
 
 type SplitMode = "equal" | "custom";
@@ -277,11 +278,15 @@ export default function GroupDetailScreen() {
                   </Text>
                 </View>
               ) : (
-                filteredExpenses.map((e) => {
+                filteredExpenses.map((e, idx) => {
                   const payer = group.members.find((m) => m.id === e.paidBy);
                   const isCustom = !!e.customShares;
                   return (
-                    <View key={e.id} style={[styles.expCard, shadow.sm]}>
+                    <FadeSlideIn
+                      key={e.id}
+                      delay={idx * 50}
+                      style={[styles.expCard, shadow.sm]}
+                    >
                       <View style={styles.expLeft}>
                         <View style={styles.expIcon}>
                           <Ionicons
@@ -348,7 +353,7 @@ export default function GroupDetailScreen() {
                           />
                         </TouchableOpacity>
                       </View>
-                    </View>
+                    </FadeSlideIn>
                   );
                 })
               )}
@@ -436,9 +441,15 @@ export default function GroupDetailScreen() {
       </ScrollView>
 
       {/* FAB */}
-      <TouchableOpacity style={[styles.fab, shadow.lg]} onPress={openModal}>
-        <Ionicons name="add" size={28} color="#fff" />
-      </TouchableOpacity>
+      <View style={styles.fabWrap}>
+        <ScalePress
+          style={[styles.fab, shadow.lg]}
+          onPress={openModal}
+          scaleTo={0.9}
+        >
+          <Ionicons name="add" size={28} color="#fff" />
+        </ScalePress>
+      </View>
 
       {/* ── Add Expense Modal ── */}
       <Modal
@@ -891,10 +902,12 @@ function makeStyles(c: ReturnType<typeof useTheme>["colors"]) {
     emptyTitle: { fontSize: 17, fontWeight: "700", color: c.text },
     emptySub: { color: c.textMuted, fontSize: 13 },
 
-    fab: {
+    fabWrap: {
       position: "absolute",
       right: Spacing.md,
       bottom: 24,
+    },
+    fab: {
       width: 56,
       height: 56,
       borderRadius: 28,

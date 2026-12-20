@@ -16,6 +16,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { formatCurrency } from "../../utils/currency";
 import { today } from "../../utils/date";
 import { Radius, Spacing } from "../../utils/theme";
+import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { BudgetExpense } from "../../types/budget";
 
 export default function AddExpenseScreen() {
@@ -69,7 +70,8 @@ export default function AddExpenseScreen() {
         keyboardShouldPersistTaps="handled"
       >
         {/* Amount */}
-        <View
+        <FadeSlideIn
+          delay={40}
           style={[
             styles.amountCard,
             { backgroundColor: colors.surface, borderColor: colors.border },
@@ -95,7 +97,7 @@ export default function AddExpenseScreen() {
               {formatCurrency(parseFloat(amount))}
             </Text>
           )}
-        </View>
+        </FadeSlideIn>
 
         {/* Description */}
         <Text style={[styles.lbl, { color: colors.text }]}>Description</Text>
@@ -204,18 +206,18 @@ export default function AddExpenseScreen() {
           </View>
         )}
 
-        <TouchableOpacity
+        <ScalePress
           style={[
             styles.saveBtn,
             { backgroundColor: selectedCat?.color ?? colors.secondary },
             shadow.md,
           ]}
           onPress={save}
-          activeOpacity={0.85}
+          scaleTo={0.96}
         >
           <Ionicons name="checkmark-circle-outline" size={20} color="#fff" />
           <Text style={styles.saveBtnText}>Save Expense</Text>
-        </TouchableOpacity>
+        </ScalePress>
       </ScrollView>
     </View>
   );

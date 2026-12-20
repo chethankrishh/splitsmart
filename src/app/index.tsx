@@ -7,10 +7,10 @@ import {
   StatusBar,
   useWindowDimensions,
   Animated,
-  Alert,
-  Platform,
+  Easing,
+  Modal,
 } from "react-native";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { useSplitter } from "../context/SplitterContext";
@@ -21,6 +21,7 @@ import { formatCurrency } from "../utils/currency";
 import { today, startOfMonth, formatDate } from "../utils/date";
 import { computeBalances } from "../utils/splitAlgorithm";
 import { Radius, Spacing } from "../utils/theme";
+import { PulseOrb, ScalePress } from "../components/common/AnimatedPrimitives";
 
 // Responsive card width is computed inside Dashboard via useWindowDimensions()
 
@@ -86,14 +87,16 @@ function FadeIn({
     Animated.parallel([
       Animated.timing(opacity, {
         toValue: 1,
-        duration: 400,
+        duration: 420,
         delay,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
       Animated.timing(translateY, {
         toValue: 0,
-        duration: 400,
+        duration: 420,
         delay,
+        easing: Easing.out(Easing.cubic),
         useNativeDriver: true,
       }),
     ]).start();
@@ -286,18 +289,15 @@ export default function Dashboard() {
   const { categories, expenses: budgetExpenses } = useBudget();
 
   const firstName = user?.name?.split(" ")[0] ?? "";
+  const [logoutModal, setLogoutModal] = useState(false);
 
   function handleLogout() {
-    if (Platform.OS === "web") {
-      if (typeof window !== "undefined" && window.confirm("Sign out of SplitSmart?")) {
-        void logout();
-      }
-      return;
-    }
-    Alert.alert("Sign Out", "Are you sure you want to sign out?", [
-      { text: "Cancel", style: "cancel" },
-      { text: "Sign Out", style: "destructive", onPress: () => void logout() },
-    ]);
+    setLogoutModal(true);
+  }
+
+  function confirmLogout() {
+    setLogoutModal(false);
+    void logout();
   }
 
   const { width } = useWindowDimensions();
@@ -380,8 +380,8 @@ export default function Dashboard() {
       >
         {/* ════ HERO ════ */}
         <View style={[s.hero, { backgroundColor: C.primary }]}>
-          <Animated.View style={[s.blob1, { transform: [{ scale: pulse }] }]} />
-          <Animated.View style={[s.blob2, { transform: [{ scale: pulse }] }]} />
+          <PulseOrb style={s.blob1} duration={4000} drift={10} />
+          <PulseOrb style={s.blob2} duration={3400} drift={-8} />
           <View style={s.blob3} />
 
           <FadeIn delay={0}>
@@ -396,9 +396,10 @@ export default function Dashboard() {
                 </Text>
               </View>
               <View style={{ flexDirection: "row", gap: 8 }}>
-                <TouchableOpacity
+                <ScalePress
                   style={[s.toggleBtn, { backgroundColor: "#00000022" }]}
                   onPress={toggle}
+                  scaleTo={0.88}
                   accessibilityLabel="Toggle theme"
                 >
                   <Ionicons
@@ -406,10 +407,11 @@ export default function Dashboard() {
                     size={17}
                     color={C.heroText}
                   />
-                </TouchableOpacity>
-                <TouchableOpacity
+                </ScalePress>
+                <ScalePress
                   style={[s.toggleBtn, { backgroundColor: "#00000022" }]}
                   onPress={handleLogout}
+                  scaleTo={0.88}
                   accessibilityLabel="Sign out"
                 >
                   <Ionicons
@@ -417,7 +419,7 @@ export default function Dashboard() {
                     size={17}
                     color={C.heroText}
                   />
-                </TouchableOpacity>
+                </ScalePress>
               </View>
             </View>
           </FadeIn>
@@ -709,26 +711,94 @@ export default function Dashboard() {
               budget.
             </Text>
             <View style={s.emptyBtns}>
-              <TouchableOpacity
+              <ScalePress
                 style={[s.emptyBtn, { backgroundColor: C.primary }]}
                 onPress={() => router.push("/splitter")}
+                scaleTo={0.95}
               >
                 <Ionicons name="people-outline" size={16} color="#fff" />
                 <Text style={s.emptyBtnTxt}>New Group</Text>
-              </TouchableOpacity>
-              <TouchableOpacity
+              </ScalePress>
+              <ScalePress
                 style={[s.emptyBtnOut, { borderColor: C.primary }]}
                 onPress={() => router.push("/budget/categories")}
+                scaleTo={0.95}
               >
                 <Ionicons name="apps-outline" size={16} color={C.primary} />
                 <Text style={[s.emptyBtnTxt, { color: C.primary }]}>
                   Add Category
                 </Text>
-              </TouchableOpacity>
+              </ScalePress>
             </View>
           </FadeIn>
         )}
       </ScrollView>
+
+      {/* ════ LOGOUT CONFIRM MODAL ════ */}
+      <Modal
+        visible={logoutModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setLogoutModal(false)}
+      >
+        <View style={[s.modalOverlay, { backgroundColor: C.overlay }]}>
+          <View
+            style={[
+              s.modalCard,
+              {
+                backgroundColor: C.surfaceRaised,
+                borderColor: C.border,
+              },
+              shadow.lg,
+            ]}
+          >
+            <View
+              style={[s.modalIconWrap, { backgroundColor: C.dangerMuted }]}
+            >
+              <Ionicons name="log-out-outline" size={26} color={C.danger} />
+            </View>
+
+            <Text style={[s.modalTitle, { color: C.text }]}>Sign out?</Text>
+            <Text style={[s.modalSub, { color: C.textSub }]}>
+              {user?.email
+                ? `You're signed in as ${user.email}. You can sign back in anytime.`
+                : "Are you sure you want to sign out of SplitSmart?"}
+            </Text>
+
+            <View style={s.modalActions}>
+              <View style={{ flex: 1 }}>
+                <ScalePress
+                  style={[
+                    s.modalBtn,
+                    {
+                      backgroundColor: C.bgElevated,
+                      borderColor: C.border,
+                      borderWidth: 1,
+                    },
+                  ]}
+                  onPress={() => setLogoutModal(false)}
+                  scaleTo={0.96}
+                >
+                  <Text style={[s.modalBtnTxt, { color: C.textSecondary }]}>
+                    Cancel
+                  </Text>
+                </ScalePress>
+              </View>
+              <View style={{ flex: 1 }}>
+                <ScalePress
+                  style={[s.modalBtn, { backgroundColor: C.danger }]}
+                  onPress={confirmLogout}
+                  scaleTo={0.96}
+                >
+                  <Text style={[s.modalBtnTxt, { color: "#FFFFFF" }]}>
+                    Sign Out
+                  </Text>
+                </ScalePress>
+              </View>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -994,4 +1064,54 @@ const s = StyleSheet.create({
     borderWidth: 2,
   },
   emptyBtnTxt: { color: "#fff", fontWeight: "700", fontSize: 14 },
+
+  // Logout confirm modal
+  modalOverlay: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: Spacing.lg,
+  },
+  modalCard: {
+    width: "100%",
+    maxWidth: 360,
+    borderRadius: Radius.xl,
+    borderWidth: 1,
+    padding: Spacing.lg,
+    alignItems: "center",
+  },
+  modalIconWrap: {
+    width: 56,
+    height: 56,
+    borderRadius: 18,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: Spacing.md,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: "800",
+    marginBottom: 6,
+  },
+  modalSub: {
+    fontSize: 13,
+    lineHeight: 19,
+    textAlign: "center",
+    marginBottom: Spacing.lg,
+  },
+  modalActions: {
+    flexDirection: "row",
+    gap: Spacing.sm,
+    width: "100%",
+  },
+  modalBtn: {
+    paddingVertical: 13,
+    borderRadius: Radius.full,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  modalBtnTxt: {
+    fontSize: 14,
+    fontWeight: "700",
+  },
 });

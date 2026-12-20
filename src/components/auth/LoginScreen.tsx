@@ -15,6 +15,11 @@ import { Ionicons } from "@expo/vector-icons";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import { Radius, Spacing } from "../../utils/theme";
+import {
+  FadeSlideIn,
+  PulseOrb,
+  ScalePress,
+} from "../common/AnimatedPrimitives";
 
 type AuthMode = "signin" | "signup";
 
@@ -69,40 +74,48 @@ export default function LoginScreen() {
         >
           {/* ── Top Hero ── */}
           <View style={[styles.hero, { backgroundColor: colors.primary }]}>
-            <View style={styles.blob1} />
-            <View style={styles.blob2} />
+            <PulseOrb style={styles.blob1} duration={4200} drift={10} />
+            <PulseOrb style={styles.blob2} duration={3400} drift={-8} />
 
-            <View style={styles.heroTop}>
-              <View style={styles.brandBadge}>
-                <Ionicons name="wallet" size={24} color="#fff" />
+            <FadeSlideIn delay={0} offset={12}>
+              <View style={styles.heroTop}>
+                <View style={styles.brandBadge}>
+                  <Ionicons name="wallet" size={24} color="#fff" />
+                </View>
+                <ScalePress
+                  style={styles.themeBtn}
+                  onPress={toggle}
+                  scaleTo={0.9}
+                  accessibilityLabel="Toggle theme"
+                >
+                  <Ionicons
+                    name={isDark ? "sunny" : "moon"}
+                    size={17}
+                    color={colors.heroText}
+                  />
+                </ScalePress>
               </View>
-              <TouchableOpacity
-                style={styles.themeBtn}
-                onPress={toggle}
-                accessibilityLabel="Toggle theme"
-              >
-                <Ionicons
-                  name={isDark ? "sunny" : "moon"}
-                  size={17}
-                  color={colors.heroText}
-                />
-              </TouchableOpacity>
-            </View>
+            </FadeSlideIn>
 
-            <Text style={[styles.appName, { color: colors.heroText }]}>
-              SplitSmart
-            </Text>
-            <Text style={[styles.tagline, { color: colors.heroTextSub }]}>
-              Split bills effortlessly & stay on top of your daily budget.
-            </Text>
+            <FadeSlideIn delay={80} offset={14}>
+              <Text style={[styles.appName, { color: colors.heroText }]}>
+                SplitSmart
+              </Text>
+              <Text style={[styles.tagline, { color: colors.heroTextSub }]}>
+                Split bills effortlessly & stay on top of your daily budget.
+              </Text>
+            </FadeSlideIn>
           </View>
 
           {/* ── Form Card ── */}
-          <View style={styles.body}>
+          <FadeSlideIn delay={150} offset={22} style={styles.body}>
             <View
               style={[
                 styles.card,
-                { backgroundColor: colors.surface },
+                {
+                  backgroundColor: colors.surface,
+                  borderColor: colors.border,
+                },
                 shadow.md,
               ]}
             >
@@ -282,7 +295,7 @@ export default function LoginScreen() {
                 </TouchableOpacity>
               </View>
 
-              <TouchableOpacity
+              <ScalePress
                 style={[
                   styles.submitBtn,
                   { backgroundColor: colors.primary },
@@ -291,7 +304,7 @@ export default function LoginScreen() {
                 ]}
                 onPress={handleSubmit}
                 disabled={submitting}
-                activeOpacity={0.85}
+                scaleTo={0.97}
               >
                 {submitting ? (
                   <ActivityIndicator color="#fff" size="small" />
@@ -303,14 +316,14 @@ export default function LoginScreen() {
                     <Ionicons name="arrow-forward" size={18} color="#fff" />
                   </>
                 )}
-              </TouchableOpacity>
+              </ScalePress>
             </View>
 
             <Text style={[styles.hint, { color: colors.textMuted }]}>
               Demo mode: sign in with any valid email and a 4+ character
               password. Your session is saved locally on this device.
             </Text>
-          </View>
+          </FadeSlideIn>
         </ScrollView>
       </KeyboardAvoidingView>
     </View>
@@ -385,6 +398,7 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: Radius.xl,
+    borderWidth: 1,
     padding: Spacing.lg,
   },
   modeRow: {

@@ -13,6 +13,7 @@ import { useTheme } from "../../context/ThemeContext";
 import { computeBalances, simplifyDebts } from "../../utils/splitAlgorithm";
 import { formatCurrency } from "../../utils/currency";
 import { Radius, Spacing } from "../../utils/theme";
+import { FadeSlideIn } from "../../components/common/AnimatedPrimitives";
 
 export default function SettleScreen() {
   const router = useRouter();
@@ -74,8 +75,9 @@ export default function SettleScreen() {
               {allSettlements.length !== 1 ? "s" : ""} needed
             </Text>
             {allSettlements.map((s, i) => (
-              <View
+              <FadeSlideIn
                 key={i}
+                delay={i * 65}
                 style={[
                   styles.card,
                   { backgroundColor: colors.surface, borderColor: colors.border },
@@ -152,7 +154,7 @@ export default function SettleScreen() {
                 <Text style={[styles.caption, { color: colors.textMuted }]}>
                   {s.fromName} pays {s.toName} {formatCurrency(s.amount)}
                 </Text>
-              </View>
+              </FadeSlideIn>
             ))}
           </>
         )}

@@ -16,6 +16,7 @@ import { useBudget } from "../../context/BudgetContext";
 import { useTheme } from "../../context/ThemeContext";
 import { formatCurrency } from "../../utils/currency";
 import { CategoryColors, Radius, Spacing } from "../../utils/theme";
+import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { Category, PeriodType } from "../../types/budget";
 
 const ICONS: React.ComponentProps<typeof Ionicons>["name"][] = [
@@ -104,9 +105,10 @@ export default function CategoriesScreen() {
           </View>
         ) : (
           <View style={{ gap: Spacing.sm }}>
-            {categories.map((cat) => (
-              <View
+            {categories.map((cat, idx) => (
+              <FadeSlideIn
                 key={cat.id}
+                delay={idx * 55}
                 style={[
                   styles.catCard,
                   { backgroundColor: colors.surface, borderColor: colors.border },
@@ -150,18 +152,21 @@ export default function CategoriesScreen() {
                     color={colors.danger}
                   />
                 </TouchableOpacity>
-              </View>
+              </FadeSlideIn>
             ))}
           </View>
         )}
       </ScrollView>
 
-      <TouchableOpacity
-        style={[styles.fab, { backgroundColor: colors.accent }, shadow.lg]}
-        onPress={() => setModal(true)}
-      >
-        <Ionicons name="add" size={28} color="#fff" />
-      </TouchableOpacity>
+      <View style={styles.fabWrap}>
+        <ScalePress
+          style={[styles.fab, { backgroundColor: colors.accent }, shadow.lg]}
+          onPress={() => setModal(true)}
+          scaleTo={0.9}
+        >
+          <Ionicons name="add" size={28} color="#fff" />
+        </ScalePress>
+      </View>
 
       <Modal
         visible={modal}
@@ -366,10 +371,12 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     paddingHorizontal: 24,
   },
-  fab: {
+  fabWrap: {
     position: "absolute",
     right: Spacing.md,
     bottom: 24,
+  },
+  fab: {
     width: 56,
     height: 56,
     borderRadius: 28,

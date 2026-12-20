@@ -18,6 +18,7 @@ import { formatCurrency } from "../../utils/currency";
 import { formatDate } from "../../utils/date";
 import { computeBalances } from "../../utils/splitAlgorithm";
 import { Radius, Spacing, Typography } from "../../utils/theme";
+import { FadeSlideIn, ScalePress } from "../../components/common/AnimatedPrimitives";
 import type { Group } from "../../types/splitter";
 
 const GROUP_BG = [
@@ -192,32 +193,33 @@ export default function SplitterScreen() {
           </View>
         ) : (
           <View style={{ gap: Spacing.sm }}>
-            {groups.map((g) => {
+            {groups.map((g, idx) => {
               const groupExpenses = expenses.filter((e) => e.groupId === g.id);
               const total = groupExpenses.reduce((s, e) => s + e.amount, 0);
               return (
-                <GroupCard
-                  key={g.id}
-                  group={g}
-                  totalExpenses={total}
-                  expenseCount={groupExpenses.length}
-                  onPress={() => router.push(`/splitter/${g.id}`)}
-                  onDelete={() =>
-                    Alert.alert(
-                      "Delete group?",
-                      `"${g.name}" and all its expenses will be removed.`,
-                      [
-                        { text: "Cancel", style: "cancel" },
-                        {
-                          text: "Delete",
-                          style: "destructive",
-                          onPress: () =>
-                            dispatch({ type: "DELETE_GROUP", payload: g.id }),
-                        },
-                      ],
-                    )
-                  }
-                />
+                <FadeSlideIn key={g.id} delay={idx * 60}>
+                  <GroupCard
+                    group={g}
+                    totalExpenses={total}
+                    expenseCount={groupExpenses.length}
+                    onPress={() => router.push(`/splitter/${g.id}`)}
+                    onDelete={() =>
+                      Alert.alert(
+                        "Delete group?",
+                        `"${g.name}" and all its expenses will be removed.`,
+                        [
+                          { text: "Cancel", style: "cancel" },
+                          {
+                            text: "Delete",
+                            style: "destructive",
+                            onPress: () =>
+                              dispatch({ type: "DELETE_GROUP", payload: g.id }),
+                          },
+                        ],
+                      )
+                    }
+                  />
+                </FadeSlideIn>
               );
             })}
           </View>
@@ -225,13 +227,15 @@ export default function SplitterScreen() {
       </ScrollView>
 
       {/* FAB */}
-      <TouchableOpacity
-        style={[styles.fab, { backgroundColor: colors.primary }, shadow.lg]}
-        onPress={() => setModal(true)}
-        activeOpacity={0.85}
-      >
-        <Ionicons name="add" size={28} color="#fff" />
-      </TouchableOpacity>
+      <View style={styles.fabWrap}>
+        <ScalePress
+          style={[styles.fab, { backgroundColor: colors.primary }, shadow.lg]}
+          onPress={() => setModal(true)}
+          scaleTo={0.9}
+        >
+          <Ionicons name="add" size={28} color="#fff" />
+        </ScalePress>
+      </View>
 
       {/* Modal */}
       <Modal
@@ -397,10 +401,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
 
-  fab: {
+  fabWrap: {
     position: "absolute",
     right: Spacing.md,
     bottom: 24,
+  },
+  fab: {
     width: 58,
     height: 58,
     borderRadius: 29,

@@ -17,6 +17,11 @@ import { useBudgetSummary } from "../../hooks/useBudgetSummary";
 import { formatCurrency } from "../../utils/currency";
 import { formatDate, today, startOfMonth } from "../../utils/date";
 import { Radius, Spacing } from "../../utils/theme";
+import {
+  AnimatedProgressBar,
+  FadeSlideIn,
+  ScalePress,
+} from "../../components/common/AnimatedPrimitives";
 
 const RING_SIZE = 160;
 const RING_WIDTH = 18;
@@ -187,20 +192,16 @@ const lgStyles = StyleSheet.create({
 function BudgetBar({ pct, color }: { pct: number; color: string }) {
   const { colors } = useTheme();
   return (
-    <View style={[barStyles.track, { backgroundColor: colors.trackBg }]}>
-      <View
-        style={[
-          barStyles.fill,
-          { width: `${Math.min(pct, 100)}%` as any, backgroundColor: color },
-        ]}
+    <View style={{ marginTop: 6 }}>
+      <AnimatedProgressBar
+        pct={pct}
+        color={color}
+        trackColor={colors.trackBg}
+        height={8}
       />
     </View>
   );
 }
-const barStyles = StyleSheet.create({
-  track: { height: 8, borderRadius: 4, overflow: "hidden", marginTop: 6 },
-  fill: { height: "100%", borderRadius: 4 },
-});
 
 // ─── section wrapper ──────────────────────────────────────────────────────────
 function Section({
@@ -328,30 +329,33 @@ export default function BudgetOverviewScreen() {
               route: "/budget/categories",
             },
           ].map((btn) => (
-            <TouchableOpacity
-              key={btn.label}
-              style={[
-                styles.actionBtn,
-                { backgroundColor: btn.color },
-                shadow.sm,
-              ]}
-              onPress={() => router.push(btn.route as any)}
-            >
-              <Ionicons name={btn.icon} size={18} color="#fff" />
-              <Text style={styles.actionBtnText}>{btn.label}</Text>
-            </TouchableOpacity>
+            <View key={btn.label} style={{ flex: 1 }}>
+              <ScalePress
+                style={[
+                  styles.actionBtn,
+                  { backgroundColor: btn.color },
+                  shadow.sm,
+                ]}
+                onPress={() => router.push(btn.route as any)}
+                scaleTo={0.95}
+              >
+                <Ionicons name={btn.icon} size={18} color="#fff" />
+                <Text style={styles.actionBtnText}>{btn.label}</Text>
+              </ScalePress>
+            </View>
           ))}
         </View>
 
         {/* ── Doughnut summary card ── */}
         {totalLimit > 0 && (
-          <View
-            style={[
-              styles.ringCard,
-              { backgroundColor: colors.surface, borderColor: colors.border },
-              shadow.md,
-            ]}
-          >
+          <FadeSlideIn delay={100}>
+            <View
+              style={[
+                styles.ringCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+                shadow.md,
+              ]}
+            >
             <View style={styles.ringLeft}>
               <RingChart
                 pct={overallPct}
@@ -393,6 +397,7 @@ export default function BudgetOverviewScreen() {
               ))}
             </View>
           </View>
+          </FadeSlideIn>
         )}
 
         {/* Monthly category bars */}
