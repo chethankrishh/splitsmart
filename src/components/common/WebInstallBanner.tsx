@@ -18,7 +18,7 @@ import { ScalePress } from "./AnimatedPrimitives";
 // or set EXPO_PUBLIC_APP_DOWNLOAD_URL in Netlify environment variables.
 export const APP_DOWNLOAD_URL =
   process.env.EXPO_PUBLIC_APP_DOWNLOAD_URL ||
-  "https://expo.dev/accounts/chethan_krish/projects/splitsmart/builds/993b2910-d6d3-4dce-a893-dd9d993eecc9";
+  "https://expo.dev/accounts/chethan_krish/projects/splitsmart/builds/87338c74-e6a5-439c-88b9-2d7fdfd28310";
 
 const DISMISS_KEY = "@splitsmart_web_install_dismissed";
 
